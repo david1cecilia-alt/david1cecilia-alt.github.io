@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TCare · David Cecilia</title>
+<meta name="description" content="App móvil para cuidadores de personas con Alzheimer o dependencia: organizar el cuidado entre varias personas y reducir el estrés del día a día.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="TCare · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Proyecto de fin de grado · 2026–27</span><span lang="en">Final degree project · 2026–27</span></p>
+    <h1><span lang="es">TCare</span><span lang="en">TCare</span></h1>
+    <p class="lede"><span lang="es">App móvil para cuidadores de personas con Alzheimer o dependencia: organizar el cuidado entre varias personas y reducir el estrés del día a día.</span><span lang="en">A mobile app for carers of people with Alzheimer's or other dependency needs: share the care between several people and reduce day-to-day stress.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Proyecto individual</span><span lang="en">Solo project</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026–27</span><span lang="en">2026–27</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">React Native · Supabase</span><span lang="en">React Native · Supabase</span></dd></div><div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En desarrollo</span><span lang="en">In development</span></dd></div></dl>
+    
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame" style="view-transition-name: cover-tcare" aria-hidden="true"><div class="gen"><span class="cmd">expo start</span><span class="title">TCare</span><span class="out">RLS · roles · CI · React Native</span></div></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Mi proyecto de fin de grado. Quien cuida a alguien con Alzheimer carga con mucho: medicación, citas, avisos. TCare reparte ese trabajo entre la familia y pone la seguridad de los datos por delante.</span><span lang="en">My final degree project. Caring for someone with Alzheimer's means juggling medication, appointments and alerts. TCare shares that work across the family and puts data security first.</span></p>
+      <ul class="points"><li><span lang="es">Autenticación con sesión cifrada en el dispositivo.</span><span lang="en">Authentication with an encrypted session on the device.</span></li><li><span lang="es">Salas compartidas por paciente con roles: cada persona ve y hace solo lo que le toca.</span><span lang="en">Shared rooms per patient with roles: each person only sees and does what they should.</span></li><li><span lang="es">Base de datos PostgreSQL en Supabase con Row Level Security y funciones RPC.</span><span lang="en">PostgreSQL database on Supabase with Row Level Security and RPC functions.</span></li><li><span lang="es">CI con pruebas de base de datos.</span><span lang="en">CI with database tests.</span></li><li><span lang="es">Ahora: medicación con recordatorios, geovalla y alertas push.</span><span lang="en">Next up: medication reminders, geofencing and push alerts.</span></li></ul>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">TypeScript</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">GitHub Actions</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="p-section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Capturas</span><span lang="en">Screens</span></h2></div></div>
+    
+    
+    <p class="note"><span lang="es">El repositorio es privado hasta la entrega. Pronto añadiré capturas de la app.</span><span lang="en">The repository stays private until submission. I'll add screenshots of the app soon.</span></p>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="hotelapp.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">HotelApp</span><span lang="en">HotelApp</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

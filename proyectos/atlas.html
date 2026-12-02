@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas 3D de anatomía · David Cecilia</title>
+<meta name="description" content="Un atlas 3D del miembro inferior para estudiantes de Medicina y Fisioterapia: de la pelvis al tobillo por capas, con un banco de 350 preguntas.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="3D Anatomy Atlas · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Proyecto personal · 2026</span><span lang="en">Personal project · 2026</span></p>
+    <h1><span lang="es">Atlas 3D de anatomía</span><span lang="en">3D Anatomy Atlas</span></h1>
+    <p class="lede"><span lang="es">Un atlas 3D del miembro inferior para estudiantes de Medicina y Fisioterapia: de la pelvis al tobillo por capas, con un banco de 350 preguntas.</span><span lang="en">A 3D atlas of the lower limb for Medicine and Physiotherapy students: from the pelvis to the ankle, layer by layer, with a bank of 350 questions.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Diseño y desarrollo completo</span><span lang="en">Full design and development</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026</span><span lang="en">2026</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">TypeScript · React · Three.js</span><span lang="en">TypeScript · React · Three.js</span></dd></div><div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">Repo privado · demo pública</span><span lang="en">Private repo · public demo</span></dd></div></dl>
+    <div class="p-links"><a class="btn primary" href="https://atlas-anatomia-tzm5.vercel.app/" target="_blank" rel="noopener">↗ <span lang="es">Abrir la demo</span><span lang="en">Open the demo</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame" style="view-transition-name: cover-atlas"><img src="../img/atlas/explorar-3d.webp" width="1440" height="900" alt="Visor 3D de la rodilla con las capas de huesos, ligamentos, músculos, arterias, venas y nervios" data-en-alt="3D viewer of the knee with bone, ligament, muscle, artery, vein and nerve layers"></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Estudiar anatomía con láminas planas cuesta. Quería un sitio donde ver cada estructura en 3D, por capas, y practicar con preguntas como en un test de autoescuela.</span><span lang="en">Studying anatomy from flat plates is hard. I wanted one place to see every structure in 3D, layer by layer, and practise with questions like a driving theory test.</span></p>
+      <ul class="points"><li><span lang="es">Visor 3D con React Three Fiber y Three.js: capas de huesos, ligamentos, músculos, arterias, venas y nervios, vistas predefinidas y búsqueda en español o latín.</span><span lang="en">3D viewer with React Three Fiber and Three.js: bone, ligament, muscle, artery, vein and nerve layers, preset views and search in Spanish or Latin.</span></li><li><span lang="es">Modelos extraídos de Z-Anatomy con scripts de Blender en Python y comprimidos a GLB con Draco para que carguen rápido en el navegador.</span><span lang="en">Models extracted from Z-Anatomy with Blender Python scripts and compressed to GLB with Draco so they load quickly in the browser.</span></li><li><span lang="es">Los datos son un grafo de estructuras y relaciones tipadas (inervación, acciones, movimientos), validado con scripts en TypeScript.</span><span lang="en">The data is a graph of structures and typed relationships (innervation, actions, movements), validated with TypeScript scripts.</span></li><li><span lang="es">350 fichas en 5 regiones y 32 niveles, con dinámicas variadas: señalar en el modelo 3D, emparejar o descubrir qué pieza falta. Los fallos vuelven a los 1, 3 y 7 días.</span><span lang="en">350 cards across 5 regions and 32 levels, with varied formats: point on the 3D model, match pairs or find the missing piece. Mistakes come back after 1, 3 and 7 days.</span></li><li><span lang="es">Publicado en Vercel con cabeceras de seguridad estrictas (Content-Security-Policy y compañía) y tests con node:test.</span><span lang="en">Deployed on Vercel with strict security headers (Content-Security-Policy and friends) and tests with node:test.</span></li></ul>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">TypeScript</span><span class="tag">React 19</span><span class="tag">Three.js</span><span class="tag">React Three Fiber</span><span class="tag">Zustand</span><span class="tag">Vite</span><span class="tag">Blender · Python</span><span class="tag">Vercel</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="p-section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Capturas</span><span lang="en">Screens</span></h2></div></div>
+    <div class="shots "><figure class="wide"><a href="../img/atlas/test-3d.webp" target="_blank" rel="noopener"><img src="../img/atlas/test-3d.webp" width="1440" height="900" alt="Pregunta de emparejar músculos con su nervio junto al modelo 3D de la cadera" data-en-alt="Question matching muscles with their nerve next to the 3D hip model" loading="lazy"></a><figcaption><span lang="es">Pregunta de emparejar músculos con su nervio junto al modelo 3D de la cadera</span><span lang="en">Question matching muscles with their nerve next to the 3D hip model</span></figcaption></figure><figure class=""><a href="../img/atlas/inicio.webp" target="_blank" rel="noopener"><img src="../img/atlas/inicio.webp" width="1440" height="900" alt="Pantalla de inicio con niveles, test rápido, repaso y progreso" data-en-alt="Home screen with levels, quick test, review and progress" loading="lazy"></a><figcaption><span lang="es">Pantalla de inicio con niveles, test rápido, repaso y progreso</span><span lang="en">Home screen with levels, quick test, review and progress</span></figcaption></figure><figure class=""><a href="../img/atlas/progreso.webp" target="_blank" rel="noopener"><img src="../img/atlas/progreso.webp" width="1440" height="900" alt="Progreso por módulo y repaso pendiente" data-en-alt="Progress by module and pending review" loading="lazy"></a><figcaption><span lang="es">Progreso por módulo y repaso pendiente</span><span lang="en">Progress by module and pending review</span></figcaption></figure></div>
+    
+    
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="boxeo.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">Boxeo · entrenador por voz</span><span lang="en">Boxing · voice coach</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

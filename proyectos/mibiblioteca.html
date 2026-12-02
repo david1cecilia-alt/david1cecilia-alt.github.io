@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Biblioteca · David Cecilia</title>
+<meta name="description" content="App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos y borrarlos con opción de deshacer.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="My Library · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Programación Multimedia y Dispositivos Móviles · DAM 2º</span><span lang="en">Multimedia and Mobile Programming · year 2</span></p>
+    <h1><span lang="es">Mi Biblioteca</span><span lang="en">My Library</span></h1>
+    <p class="lede"><span lang="es">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos y borrarlos con opción de deshacer.</span><span lang="en">An Android app to keep a personal library: add books, mark them as read, search them and delete them with an undo option.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Equipo de 3</span><span lang="en">Team of 3</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026</span><span lang="en">2026</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">Java · Android · Room</span><span lang="en">Java · Android · Room</span></dd></div><div><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">SQLite en el móvil</span><span lang="en">SQLite on device</span></dd></div></dl>
+    <div class="p-links"><a class="btn ghost" href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity" target="_blank" rel="noopener">↗ <span lang="es">Código</span><span lang="en">Code</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame phones" style="view-transition-name: cover-mibiblioteca" aria-hidden="true"><img src="../img/mibiblioteca/marcar-leido.webp" width="480" height="1040" alt=""><img src="../img/mibiblioteca/busqueda.webp" width="480" height="1040" alt=""><img src="../img/mibiblioteca/deshacer.webp" width="480" height="1040" alt=""></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Los datos se guardan en el móvil y siguen ahí al cerrar la app. El reto era hacerlo bien: base de datos local, migraciones y nada de bloquear la interfaz.</span><span lang="en">Data is stored on the phone and stays there after closing the app. The challenge was doing it properly: a local database, migrations and never blocking the UI.</span></p>
+      <ul class="points"><li><span lang="es">Persistencia con Room sobre SQLite: entidad, DAO con consultas, altas, cambios y bajas, y base de datos singleton.</span><span lang="en">Persistence with Room on SQLite: entity, DAO with queries, inserts, updates and deletes, and a singleton database.</span></li><li><span lang="es">Migración de esquema de la versión 1 a la 2 para añadir una columna de valoración sin perder datos.</span><span lang="en">Schema migration from version 1 to 2 to add a rating column without losing data.</span></li><li><span lang="es">Todo el acceso a datos va en un hilo secundario con ExecutorService y la interfaz se actualiza en el hilo principal.</span><span lang="en">All data access runs on a background thread with ExecutorService and the UI updates on the main thread.</span></li></ul>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Room</span><span class="tag">SQLite</span><span class="tag">Material 3</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="p-section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Capturas</span><span lang="en">Screens</span></h2></div></div>
+    <div class="shots phones"><figure class=""><a href="../img/mibiblioteca/marcar-leido.webp" target="_blank" rel="noopener"><img src="../img/mibiblioteca/marcar-leido.webp" alt="Libro marcado como leído" data-en-alt="Book marked as read" loading="lazy"></a><figcaption><span lang="es">Libro marcado como leído</span><span lang="en">Book marked as read</span></figcaption></figure><figure class=""><a href="../img/mibiblioteca/confirmar-borrado.webp" target="_blank" rel="noopener"><img src="../img/mibiblioteca/confirmar-borrado.webp" alt="Confirmación antes de borrar" data-en-alt="Confirmation before deleting" loading="lazy"></a><figcaption><span lang="es">Confirmación antes de borrar</span><span lang="en">Confirmation before deleting</span></figcaption></figure><figure class=""><a href="../img/mibiblioteca/deshacer.webp" target="_blank" rel="noopener"><img src="../img/mibiblioteca/deshacer.webp" alt="Opción de deshacer" data-en-alt="Undo option" loading="lazy"></a><figcaption><span lang="es">Opción de deshacer</span><span lang="en">Undo option</span></figcaption></figure><figure class=""><a href="../img/mibiblioteca/busqueda.webp" target="_blank" rel="noopener"><img src="../img/mibiblioteca/busqueda.webp" alt="Búsqueda por título" data-en-alt="Search by title" loading="lazy"></a><figcaption><span lang="es">Búsqueda por título</span><span lang="en">Search by title</span></figcaption></figure></div>
+    
+    
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="promehub.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">PromeHub DataExchange</span><span lang="en">PromeHub DataExchange</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

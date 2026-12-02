@@ -8,9 +8,11 @@
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(function (v) { return (v + 0.5) / 16; });
 
   // De obsidiana a naranja fuego y un brillo melocotón muy escaso.
-  var PALETTE = [
-    [18, 18, 18], [28, 22, 20], [48, 28, 22], [96, 40, 24], [170, 64, 34], [228, 87, 46], [246, 180, 143]
-  ].map(function (c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; });
+  var PALETTES = {
+    obsidian: [[18, 18, 18], [28, 22, 20], [48, 28, 22], [96, 40, 24], [170, 64, 34], [228, 87, 46], [246, 180, 143]],
+    fire: [[228, 87, 46], [214, 78, 40], [196, 68, 34], [160, 54, 28], [110, 38, 22], [48, 22, 16], [18, 18, 18]]
+  };
+  function toRgb(list) { return list.map(function (c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }); }
 
   function smoothstep(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
   function hash(x, y) { var v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123; return v - Math.floor(v); }
@@ -31,6 +33,7 @@
    * opts.cell: tamaño de celda en px (por defecto 7)
    * opts.focusX / focusY: centro de la masa principal, de -1 a 1 (por defecto 0.45, -0.05)
    * opts.interactive: el foco sigue al ratón (por defecto true)
+   * opts.palette: 'obsidian' (por defecto) o 'fire'
    */
   function initDither(canvas, opts) {
     opts = opts || {};
@@ -39,6 +42,7 @@
     if (!ctx) return function () {};
 
     var host = canvas.parentElement;
+    var PALETTE = toRgb(PALETTES[opts.palette] || PALETTES.obsidian);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cell = opts.cell || 7;
     var focusX = opts.focusX != null ? opts.focusX : 0.45;

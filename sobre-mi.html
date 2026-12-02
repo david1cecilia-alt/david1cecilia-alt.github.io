@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobre mí · David Cecilia</title>
+<meta name="description" content="Quién es David Cecilia Iglesias: formación, experiencia, stack y lo que está construyendo ahora.">
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website">
+<meta property="og:title" content="David Cecilia Iglesias · Portfolio">
+<meta property="og:description" content="Desarrollador de software junior: TypeScript, React, Three.js, Java y SQL. Proyectos: Atlas 3D de anatomía, TCare y Boxeo.">
+<meta property="og:url" content="https://david1cecilia-alt.github.io/">
+<meta property="og:image" content="https://david1cecilia-alt.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://david1cecilia-alt.github.io/og.png">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-en-title="About · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="index.html#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="sobre-mi.html" aria-current="page"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="about-hero dark">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="dot">Madrid</span><span><span lang="es">Sobre mí</span><span lang="en">About me</span></span></p>
+      <h1><span lang="es">Hola, soy <em>David</em></span><span lang="en">Hi, I'm <em>David</em></span></h1>
+      <p class="lede"><span lang="es">Desarrollador de aplicaciones multiplataforma en formación, con un pie en la ciberseguridad.</span><span lang="en">Cross-platform application developer in training, with one foot in cybersecurity.</span></p>
+    </div>
+    <div class="monogram" aria-hidden="true"><canvas data-dither='{"cell":6,"focusX":0,"focusY":0,"interactive":true}'></canvas><span>DC</span></div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="big" lang="es">Estudio Desarrollo de Aplicaciones Multiplataforma y, en paralelo, un programa de dos años en Ciberseguridad. Me interesa sobre todo <em>cómo se mueven y se protegen los datos</em>: bases de datos, APIs, automatización con IA y seguridad.</p>
+      <p class="big" lang="en">I'm studying Cross-Platform Application Development and, in parallel, a two-year Cybersecurity programme. What interests me most is <em>how data moves and how it is protected</em>: databases, APIs, AI automation and security.</p>
+      <p lang="es">Aprendo construyendo. Los proyectos de clase los termino y los publico, y en paralelo desarrollo los míos propios, como un asistente personal con IA que funciona en local.</p><p lang="en">I learn by building. I finish and publish my coursework projects, and alongside them I develop my own, such as a personal AI assistant that runs locally.</p>
+      <p lang="es">Fuera del código he trabajado como socorrista desde 2023 y he hecho voluntariado en Bélgica e Irlanda, donde me acostumbré a trabajar en inglés con gente de muchos países.</p><p lang="en">Outside of code, I've worked as a lifeguard since 2023 and volunteered in Belgium and Ireland, where I got used to working in English with people from many countries.</p>
+    </div>
+    <dl class="facts reveal">
+      <dt><span lang="es">Base</span><span lang="en">Based in</span></dt><dd><span lang="es">Madrid, España</span><span lang="en">Madrid, Spain</span></dd>
+      <dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español nativo<br>Inglés nivel alto</span><span lang="en">Spanish (native)<br>English (advanced)</span></dd>
+      <dt><span lang="es">Busco</span><span lang="en">Looking for</span></dt><dd><span lang="es">Desarrollo de software, IA y ciberseguridad</span><span lang="en">Software development, AI and cybersecurity</span></dd>
+      <dt>Extra</dt><dd><span lang="es">Carnet de conducir y disponibilidad para viajar</span><span lang="en">Driving licence and willing to travel</span></dd>
+      <dt><span lang="es">Fuera</span><span lang="en">Off-screen</span></dt><dd><span lang="es">Viajar, deporte y cocina</span><span lang="en">Travel, sport and cooking</span></dd>
+      <dt>CV</dt><dd><a href="cv.pdf" target="_blank" rel="noopener"><span lang="es">Descargar PDF</span><span lang="en">Download PDF</span> ↗</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">01</span><h2><span lang="es">En marcha</span><span lang="en">In progress</span></h2></div><p><span lang="es">Lo que estoy construyendo ahora y lo que viene después.</span><span lang="en">What I'm building now and what comes next.</span></p></div>
+    <div class="bench">
+      <article class="wip featured reveal">
+        <span class="status doing"><span lang="es">En desarrollo</span><span lang="en">In development</span></span>
+        <h3>Jarvis</h3>
+        <p lang="es">Asistente personal con IA que funciona en local, sin servicios de suscripción. Reconoce mi cara por cámara y me saluda, me hace preguntas y guarda las respuestas en Obsidian, y crea recordatorios en Google Calendar.</p><p lang="en">A personal AI assistant that runs locally, with no subscription services. It recognises my face through the camera and greets me, asks me questions and saves the answers in Obsidian, and creates reminders in Google Calendar.</p>
+        <p class="stackline"><span lang="es">Visión por computador · modelos propios · Obsidian · Google Calendar API</span><span lang="en">Computer vision · local models · Obsidian · Google Calendar API</span></p>
+      </article>
+      <article class="wip reveal">
+        <span class="status doing"><span lang="es">En desarrollo</span><span lang="en">In development</span></span>
+        <h3>TCare</h3>
+        <p lang="es">Mi proyecto de fin de grado: app móvil para cuidadores de personas con Alzheimer o dependencia. Ahora: medicación con recordatorios, geovalla y alertas push.</p><p lang="en">My final degree project: a mobile app for carers of people with Alzheimer's or other dependency needs. Next up: medication reminders, geofencing and push alerts.</p>
+        <p><a class="go" href="proyectos/tcare.html" style="text-decoration:none"><span lang="es">Ver proyecto</span><span lang="en">View project</span></a></p>
+      </article>
+      <article class="wip reveal">
+        <span class="status plan"><span lang="es">Siguientes</span><span lang="en">Up next</span></span>
+        <ul class="queue">
+          <li><span lang="es">Compartir archivos con cifrado de extremo a extremo</span><span lang="en">End-to-end encrypted file sharing</span><small><span lang="es">Seguridad y criptografía aplicada</span><span lang="en">Applied security and cryptography</span></small></li>
+          <li><span lang="es">Honeypot con panel en tiempo real</span><span lang="en">Honeypot with a real-time dashboard</span><small><span lang="es">Detección y visualización de ataques</span><span lang="en">Attack detection and visualisation</span></small></li>
+          <li><span lang="es">Vigilante de la red doméstica</span><span lang="en">Home network watchdog</span><small><span lang="es">Inventario y alertas de dispositivos</span><span lang="en">Device inventory and alerts</span></small></li>
+          <li><span lang="es">App offline-first con CRDT</span><span lang="en">Offline-first app with CRDTs</span><small><span lang="es">Sincronización sin conflictos</span><span lang="en">Conflict-free sync</span></small></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Trayectoria</span><span lang="en">Experience</span></h2></div><p><span lang="es">Experiencia y formación, de lo más reciente a lo más antiguo.</span><span lang="en">Work and education, most recent first.</span></p></div>
+    <div class="reveal">
+      <div class="legend"><span class="lw"><span lang="es">Trabajo</span><span lang="en">Work</span></span><span><span lang="es">Formación</span><span lang="en">Education</span></span></div>
+      <ol class="timeline">
+        <li class="work"><span class="when">2026</span><h3><span lang="es">Desarrollador de aplicaciones e IA (prácticas)</span><span lang="en">Application and AI developer (internship)</span></h3><span class="where">Oursmovement</span><p lang="es">Desarrollé la lógica y la interfaz de una app real para personalizar el diseño de productos y venderlos. Hice mantenimiento y mejoras funcionales, incluida la optimización del rendimiento, trabajando en equipo con metodología ágil y desarrollo asistido por IA en Google Antigravity.</p><p lang="en">I built the logic and the interface of a real app for customising product designs and selling them. I handled maintenance and feature improvements, including performance optimisation, working in a team with an agile methodology and AI-assisted development in Google Antigravity.</p></li>
+        <li><span class="when"><span lang="es">2025 – actualidad</span><span lang="en">2025 – present</span></span><h3><span lang="es">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</span><span lang="en">Higher Technician Diploma in Cross-Platform Application Development (DAM)</span></h3><span class="where">Prometeo by ThePower · Madrid</span><p lang="es">Java, bases de datos SQL y desarrollo web con HTML5, CSS y JavaScript.</p><p lang="en">Java, SQL databases and web development with HTML5, CSS and JavaScript.</p></li>
+        <li><span class="when"><span lang="es">2025 – actualidad</span><span lang="en">2025 – present</span></span><h3><span lang="es">Programa de especialización en Ciberseguridad (2 años)</span><span lang="en">Cybersecurity specialisation programme (2 years)</span></h3><span class="where">Prometeo by ThePower</span><p lang="es">Primer curso completado: programación en Python y JavaScript, bases de datos SQL y NoSQL y una API REST con Node.js y MongoDB. Ahora en el segundo curso, centrado en ciberseguridad aplicada.</p><p lang="en">First year completed: programming in Python and JavaScript, SQL and NoSQL databases and a REST API with Node.js and MongoDB. Now in the second year, focused on applied cybersecurity.</p></li>
+        <li class="work"><span class="when">2025</span><h3><span lang="es">Voluntariado internacional</span><span lang="en">International volunteering</span></h3><span class="where"><span lang="es">Worldpackers · Bélgica e Irlanda</span><span lang="en">Worldpackers · Belgium and Ireland</span></span><p lang="es">Recepción, reservas y coordinación de tareas con equipos de distintas nacionalidades, trabajando a diario en inglés.</p><p lang="en">Reception, bookings and task coordination with teams of different nationalities, working in English every day.</p></li>
+        <li class="work"><span class="when">2023 – 2026</span><h3><span lang="es">Socorrista</span><span lang="en">Lifeguard</span></h3><span class="where">Piscinas Sánchez · Madrid</span><p lang="es">Prevención, primeros auxilios y atención al público cada verano.</p><p lang="en">Prevention, first aid and customer service every summer.</p></li>
+        <li><span class="when">2022 – 2024</span><h3><span lang="es">Bachillerato Tecnológico</span><span lang="en">Baccalaureate in Science and Technology</span></h3><span class="where">IES Juan Ramón Jiménez · Madrid</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">03</span><h2>Stack</h2></div><p><span lang="es">Cada tecnología, con el proyecto donde la he usado.</span><span lang="en">Each technology, with the project where I used it.</span></p></div>
+    <div class="stack reveal">
+      <div class="stack-row"><h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3><div class="skills"><span class="skill">TypeScript <small>Atlas, TCare</small></span><span class="skill">Java <small>HotelApp, Mi Biblioteca, PromeHub</small></span><span class="skill">JavaScript <small>Boxeo</small></span><span class="skill">Python <small>Boxeo, Blender</small></span><span class="skill">SQL <small>TCare, Autoescuelas</small></span><span class="skill">HTML / CSS <small><span lang="es">este portfolio</span><span lang="en">this portfolio</span></small></span></div></div>
+      <div class="stack-row"><h3><span lang="es">Móvil, web y escritorio</span><span lang="en">Mobile, web and desktop</span></h3><div class="skills"><span class="skill">React <small>Atlas</small></span><span class="skill">Three.js · R3F <small>Atlas</small></span><span class="skill">React Native · Expo <small>TCare</small></span><span class="skill">PWA <small>Boxeo</small></span><span class="skill">JavaFX <small>HotelApp</small></span><span class="skill">Android <small>Mi Biblioteca, Noticias FP</small></span></div></div>
+      <div class="stack-row"><h3>Back-end</h3><div class="skills"><span class="skill">Supabase <small>TCare</small></span><span class="skill">FastAPI <small>Boxeo</small></span><span class="skill">Node.js · Express <small>API REST</small></span></div></div>
+      <div class="stack-row"><h3><span lang="es">Datos</span><span lang="en">Data</span></h3><div class="skills"><span class="skill">PostgreSQL · RLS</span><span class="skill">MySQL</span><span class="skill">SQLite</span><span class="skill">MongoDB</span><span class="skill">XML (DOM, JAXB, XSD)</span></div></div>
+      <div class="stack-row"><h3><span lang="es">Pruebas y CI</span><span lang="en">Testing and CI</span></h3><div class="skills"><span class="skill">pytest</span><span class="skill">node:test</span><span class="skill">GitHub Actions</span><span class="skill">Maven</span></div></div>
+      <div class="stack-row"><h3><span lang="es">Herramientas e IA</span><span lang="en">Tools and AI</span></h3><div class="skills"><span class="skill">Git · GitHub</span><span class="skill">Blender</span><span class="skill">Vite</span><span class="skill"><span lang="es">Desarrollo asistido por IA</span><span lang="en">AI-assisted development</span></span><span class="skill"><span lang="es">Modelos de IA en local</span><span lang="en">Local AI models</span> <small>Jarvis</small></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band fire">
+  <canvas data-dither='{"palette":"fire","cell":9,"focusX":0,"focusY":0.4,"interactive":false}' aria-hidden="true"></canvas>
+  <div class="wrap reveal">
+    <p><span lang="es">¿Tienes un proyecto o una vacante?</span><span lang="en">Got a project or an opening?</span></p>
+    <a class="big-pill" href="contacto.html"><span class="dot" aria-hidden="true"></span><span lang="es">Hablemos</span><span lang="en">Let's talk</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="js/dither.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

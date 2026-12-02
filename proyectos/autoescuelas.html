@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autoescuelas Rápido · David Cecilia</title>
+<meta name="description" content="Aplicación de gestión para una autoescuela con acceso por roles: alumno, profesor y administrador ven solo los datos que les corresponden.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="Autoescuelas Rápido · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Proyecto intermodular · DAM 1º</span><span lang="en">Cross-module capstone · year 1</span></p>
+    <h1><span lang="es">Autoescuelas Rápido</span><span lang="en">Autoescuelas Rápido</span></h1>
+    <p class="lede"><span lang="es">Aplicación de gestión para una autoescuela con acceso por roles: alumno, profesor y administrador ven solo los datos que les corresponden.</span><span lang="en">A management application for a driving school with role-based access: students, instructors and administrators only see their own data.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Equipo de 3</span><span lang="en">Team of 3</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026</span><span lang="en">2026</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">Java · MySQL · JDBC</span><span lang="en">Java · MySQL · JDBC</span></dd></div><div><dt><span lang="es">Seguridad</span><span lang="en">Security</span></dt><dd><span lang="es">Control de acceso por rol</span><span lang="en">Role-based access control</span></dd></div></dl>
+    <div class="p-links"><a class="btn ghost" href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS" target="_blank" rel="noopener">↗ <span lang="es">Código</span><span lang="en">Code</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame" style="view-transition-name: cover-autoescuelas" aria-hidden="true"><div class="gen"><span class="cmd">mysql -u admin -p</span><span class="title">Autoescuelas Rápido</span><span class="out">3 roles · JDBC · DAO/VO · XSD</span></div></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Mi primer proyecto grande: una aplicación con base de datos real y la idea de que cada usuario solo puede tocar lo suyo.</span><span lang="en">My first big project: an application with a real database and the idea that each user can only touch their own data.</span></p>
+      <ul class="points"><li><span lang="es">Java con conexión a MySQL mediante JDBC, organizado en capas DAO y VO.</span><span lang="en">Java connected to MySQL through JDBC, organised in DAO and VO layers.</span></li><li><span lang="es">Menús jerárquicos según el rol: consultas, altas y bajas con control de acceso.</span><span lang="en">Role-based hierarchical menus: queries, inserts and deletions with access control.</span></li><li><span lang="es">Exportación de datos a XML con esquema XSD propio, validado con JavaScript.</span><span lang="en">Data export to XML with a custom XSD schema, validated with JavaScript.</span></li></ul>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">XML/XSD</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="atlas.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">Atlas 3D de anatomía</span><span lang="en">3D Anatomy Atlas</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

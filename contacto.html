@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacto · David Cecilia</title>
+<meta name="description" content="Contacta con David Cecilia Iglesias: email, LinkedIn, GitHub y CV.">
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website">
+<meta property="og:title" content="David Cecilia Iglesias · Portfolio">
+<meta property="og:description" content="Desarrollador de software junior: TypeScript, React, Three.js, Java y SQL. Proyectos: Atlas 3D de anatomía, TCare y Boxeo.">
+<meta property="og:url" content="https://david1cecilia-alt.github.io/">
+<meta property="og:image" content="https://david1cecilia-alt.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://david1cecilia-alt.github.io/og.png">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-en-title="Contact · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="index.html#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="contacto.html" aria-current="page"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="contact-page dark">
+  <canvas data-dither='{"cell":8,"focusX":0.7,"focusY":0.1}' aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="dot"><span lang="es">Disponible</span><span lang="en">Available</span></span><span>Madrid · remote</span></p>
+      <h1><span lang="es">Hable<em>mos</em>.</span><span lang="en">Let's <em>talk</em>.</span></h1>
+      <p class="lede"><span lang="es">Si buscas un desarrollador junior con ganas de aprender, escríbeme. Respondo rápido.</span><span lang="en">If you're looking for a junior developer who is eager to learn, get in touch. I reply quickly.</span></p>
+      <ul class="channels">
+        <li><button type="button" data-copy><span>david1cecilia@gmail.com</span><small class="copy-label">Copiar email</small></button></li>
+        <li><a href="mailto:david1cecilia@gmail.com"><span><span lang="es">Escribir un email</span><span lang="en">Send an email</span></span><small>mailto ↗</small></a></li>
+        <li><a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener"><span>LinkedIn</span><small>/in/david-cecilia ↗</small></a></li>
+        <li><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener"><span>GitHub</span><small>@david1cecilia-alt ↗</small></a></li>
+        <li><a href="cv.pdf" target="_blank" rel="noopener"><span><span lang="es">Currículum</span><span lang="en">Résumé</span></span><small>PDF ↗</small></a></li>
+      </ul>
+    </div>
+    <form class="form reveal" id="contact-form" novalidate>
+      <h2><span lang="es">Déjame un mensaje</span><span lang="en">Leave me a message</span></h2>
+      <p><span lang="es">Al enviar se abrirá tu programa de correo con el mensaje ya escrito. No se guarda nada en ningún servidor.</span><span lang="en">Sending opens your email app with the message ready. Nothing is stored on any server.</span></p>
+      <div class="field"><label for="f-name"><span lang="es">Nombre</span><span lang="en">Name</span></label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Tu nombre" data-en-placeholder="Your name"></div>
+      <div class="field"><label for="f-msg"><span lang="es">Mensaje</span><span lang="en">Message</span></label><textarea id="f-msg" name="message" required placeholder="Cuéntame en qué puedo ayudarte" data-en-placeholder="Tell me how I can help"></textarea></div>
+      <button class="btn primary" type="submit"><span lang="es">Enviar</span><span lang="en">Send</span> →</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="js/dither.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

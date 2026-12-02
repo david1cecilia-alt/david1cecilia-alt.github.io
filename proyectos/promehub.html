@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PromeHub DataExchange · David Cecilia</title>
+<meta name="description" content="Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para que sistemas con formatos distintos se entiendan.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="PromeHub DataExchange · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">DAM 2º · team leader</span><span lang="en">Year 2 · team lead</span></p>
+    <h1><span lang="es">PromeHub DataExchange</span><span lang="en">PromeHub DataExchange</span></h1>
+    <p class="lede"><span lang="es">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para que sistemas con formatos distintos se entiendan.</span><span lang="en">A tool that converts a video game catalogue between CSV and XML in both directions, so systems with different formats can exchange data.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Team leader</span><span lang="en">Team lead</span></dd></div><div><dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">4 personas</span><span lang="en">4 people</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">Java · JAXB · Maven</span><span lang="en">Java · JAXB · Maven</span></dd></div><div><dt><span lang="es">Pruebas</span><span lang="en">Testing</span></dt><dd><span lang="es">38 casos documentados</span><span lang="en">38 documented cases</span></dd></div></dl>
+    <div class="p-links"><a class="btn ghost" href="https://github.com/david1cecilia-alt/PromeHub-DataExchange" target="_blank" rel="noopener">↗ <span lang="es">Código</span><span lang="en">Code</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame" style="view-transition-name: cover-promehub" aria-hidden="true"><div class="gen"><span class="cmd">mvn test</span><span class="title">PromeHub DataExchange</span><span class="out">✓ 38 test cases · CSV ↔ XML</span></div></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Además del código, coordiné al equipo: reparto de tareas, integración y un plan de pruebas documentado.</span><span lang="en">Besides the code, I coordinated the team: task split, integration and a documented test plan.</span></p>
+      <ul class="points"><li><span lang="es">Coordiné el equipo como team leader.</span><span lang="en">I coordinated the team as team lead.</span></li><li><span lang="es">Serialización y deserialización XML con JAXB, proyecto gestionado con Maven.</span><span lang="en">XML serialisation and deserialisation with JAXB, project managed with Maven.</span></li><li><span lang="es">38 casos de prueba documentados y superados, con registro de errores corregidos.</span><span lang="en">38 documented and passing test cases, with a log of fixed bugs.</span></li></ul>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">Java</span><span class="tag">JAXB</span><span class="tag">Maven</span><span class="tag">CSV</span><span class="tag">XML</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="autoescuelas.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">Autoescuelas Rápido</span><span lang="en">Autoescuelas Rápido</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

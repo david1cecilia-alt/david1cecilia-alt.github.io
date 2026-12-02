@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boxeo · entrenador por voz · David Cecilia</title>
+<meta name="description" content="Un temporizador de asaltos que dicta combinaciones en voz alta para entrenar en el saco sin mirar la pantalla. PWA instalable que funciona sin conexión.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="Boxing · voice coach · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Proyecto personal · 2026</span><span lang="en">Personal project · 2026</span></p>
+    <h1><span lang="es">Boxeo · entrenador por voz</span><span lang="en">Boxing · voice coach</span></h1>
+    <p class="lede"><span lang="es">Un temporizador de asaltos que dicta combinaciones en voz alta para entrenar en el saco sin mirar la pantalla. PWA instalable que funciona sin conexión.</span><span lang="en">A round timer that calls out combinations aloud so you can train on the bag without looking at the screen. An installable PWA that works offline.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Diseño y desarrollo completo</span><span lang="en">Full design and development</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026</span><span lang="en">2026</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">JavaScript · Python · PWA</span><span lang="en">JavaScript · Python · PWA</span></dd></div><div><dt><span lang="es">Tests</span><span lang="en">Tests</span></dt><dd><span lang="es">183, en CI</span><span lang="en">183, in CI</span></dd></div></dl>
+    <div class="p-links"><a class="btn primary" href="https://david1cecilia-alt.github.io/boxeo-app/" target="_blank" rel="noopener">↗ <span lang="es">Probar la app</span><span lang="en">Try the app</span></a><a class="btn ghost" href="https://github.com/david1cecilia-alt/boxeo-app" target="_blank" rel="noopener">↗ <span lang="es">Código</span><span lang="en">Code</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame phones" style="view-transition-name: cover-boxeo" aria-hidden="true"><img src="../img/boxeo/entrenar.webp" width="480" height="1040" alt=""><img src="../img/boxeo/asalto.webp" width="480" height="1040" alt=""><img src="../img/boxeo/aprende.webp" width="480" height="1040" alt=""></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Entreno boxeo y quería una app que me cantara las combinaciones mientras golpeo el saco, para no tener que mirar el móvil con los guantes puestos.</span><span lang="en">I train boxing and wanted an app that calls out combinations while I hit the bag, so I don't have to look at my phone with gloves on.</span></p>
+      <ul class="points"><li><span lang="es">Motor de reglas en Python como referencia y un port en JavaScript para que el móvil no necesite servidor; los dos leen los mismos datos JSON.</span><span lang="en">A rules engine in Python as the reference and a JavaScript port so the phone needs no server; both read the same JSON data.</span></li><li><span lang="es">183 tests con pytest y node:test, incluidos los que comprueban que los dos motores se comportan igual. En CI solo se despliega si pasan.</span><span lang="en">183 tests with pytest and node:test, including tests that check both engines behave the same. CI only deploys when they pass.</span></li><li><span lang="es">Historial con gráficos SVG hechos a mano, valoración tras cada sesión y copia de seguridad en JSON. Servidor opcional con FastAPI y SQLite.</span><span lang="en">History with hand-made SVG charts, a rating after each session and JSON backup. Optional server with FastAPI and SQLite.</span></li><li><span lang="es">Pensada para usar con guantes: botones grandes, un color por fase y contraste AA.</span><span lang="en">Designed to be used with gloves on: large buttons, one colour per phase and AA contrast.</span></li></ul>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PWA</span><span class="tag">pytest</span><span class="tag">node:test</span><span class="tag">GitHub Actions</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="p-section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Capturas</span><span lang="en">Screens</span></h2></div></div>
+    <div class="shots phones"><figure class=""><a href="../img/boxeo/entrenar.webp" target="_blank" rel="noopener"><img src="../img/boxeo/entrenar.webp" width="480" height="1040" alt="Pantalla Entrenar con la sesión de 3 asaltos de 3 minutos" data-en-alt="Train screen with a session of 3 rounds of 3 minutes" loading="lazy"></a><figcaption><span lang="es">Pantalla Entrenar con la sesión de 3 asaltos de 3 minutos</span><span lang="en">Train screen with a session of 3 rounds of 3 minutes</span></figcaption></figure><figure class=""><a href="../img/boxeo/preparate.webp" target="_blank" rel="noopener"><img src="../img/boxeo/preparate.webp" width="480" height="1040" alt="Cuenta atrás antes de empezar, con un ring de fondo" data-en-alt="Countdown before starting, with a ring in the background" loading="lazy"></a><figcaption><span lang="es">Cuenta atrás antes de empezar, con un ring de fondo</span><span lang="en">Countdown before starting, with a ring in the background</span></figcaption></figure><figure class=""><a href="../img/boxeo/asalto.webp" target="_blank" rel="noopener"><img src="../img/boxeo/asalto.webp" width="480" height="1040" alt="Asalto en marcha: 2:59 y la combinación que toca" data-en-alt="Round in progress: 2:59 and the current combination" loading="lazy"></a><figcaption><span lang="es">Asalto en marcha: 2:59 y la combinación que toca</span><span lang="en">Round in progress: 2:59 and the current combination</span></figcaption></figure><figure class=""><a href="../img/boxeo/aprende.webp" target="_blank" rel="noopener"><img src="../img/boxeo/aprende.webp" width="480" height="1040" alt="Sección Aprende con la técnica de cada golpe" data-en-alt="Learn section with the technique for each punch" loading="lazy"></a><figcaption><span lang="es">Sección Aprende con la técnica de cada golpe</span><span lang="en">Learn section with the technique for each punch</span></figcaption></figure><figure class=""><a href="../img/boxeo/personalizar.webp" target="_blank" rel="noopener"><img src="../img/boxeo/personalizar.webp" width="480" height="1040" alt="Menú para personalizar asaltos, nivel y ritmo" data-en-alt="Menu to customise rounds, level and pace" loading="lazy"></a><figcaption><span lang="es">Menú para personalizar asaltos, nivel y ritmo</span><span lang="en">Menu to customise rounds, level and pace</span></figcaption></figure><figure class=""><a href="../img/boxeo/historial.webp" target="_blank" rel="noopener"><img src="../img/boxeo/historial.webp" width="480" height="1040" alt="Historial de sesiones por semana, mes y año" data-en-alt="Session history by week, month and year" loading="lazy"></a><figcaption><span lang="es">Historial de sesiones por semana, mes y año</span><span lang="en">Session history by week, month and year</span></figcaption></figure></div>
+    <h3 class="p-sub reveal"><span lang="es">Maniquí 3D para la app</span><span lang="en">3D mannequin for the app</span></h3><p class="p-sub-text reveal"><span lang="es">Para enseñar cada golpe preparé un muñeco 3D en Blender con 33 acciones (golpes, defensas y salidas) partiendo de animaciones de Mixamo. Scripts de Python montan, comprueban y renderizan cada acción y generan una lámina por movimiento.</span><span lang="en">To show each punch I built a 3D model in Blender with 33 actions (punches, defences and footwork) starting from Mixamo animations. Python scripts assemble, check and render every action and produce one sheet per move.</span></p><div class="shots "><figure class="wide"><a href="../img/maniqui/01_jab.webp" target="_blank" rel="noopener"><img src="../img/maniqui/01_jab.webp" width="1200" height="478" alt="Lámina del jab: fotogramas de frente y de lado" data-en-alt="Jab sheet: front and side frames" loading="lazy"></a><figcaption><span lang="es">Lámina del jab: fotogramas de frente y de lado</span><span lang="en">Jab sheet: front and side frames</span></figcaption></figure><figure class="wide"><a href="../img/maniqui/11_gancho_adelantado_cuerpo.webp" target="_blank" rel="noopener"><img src="../img/maniqui/11_gancho_adelantado_cuerpo.webp" width="1200" height="478" alt="Lámina del gancho al cuerpo" data-en-alt="Body hook sheet" loading="lazy"></a><figcaption><span lang="es">Lámina del gancho al cuerpo</span><span lang="en">Body hook sheet</span></figcaption></figure></div><p class="p-links" style="margin-top:1rem"><a class="btn ghost" href="https://github.com/david1cecilia-alt/Maniqui-Boxeo" target="_blank" rel="noopener">↗ Maniqui-Boxeo</a></p>
+    
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="tcare.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">TCare</span><span lang="en">TCare</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

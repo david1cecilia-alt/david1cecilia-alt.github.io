@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Cecilia Iglesias · Portfolio</title>
-<meta name="description" content="Portfolio de David Cecilia Iglesias, desarrollador de aplicaciones multiplataforma en formación: proyectos en TypeScript, React Native, Java y SQL, con foco en ciberseguridad e IA.">
+<meta name="description" content="Portfolio de David Cecilia Iglesias, desarrollador de software junior: atlas 3D de anatomía, TCare, Boxeo y más proyectos en TypeScript, React, Java y SQL.">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="David Cecilia Iglesias · Portfolio">
-<meta property="og:description" content="Desarrollador de software junior: TypeScript, React Native, Java y SQL. Proyectos: TCare, PromeHub y Jarvis.">
+<meta property="og:description" content="Desarrollador de software junior: TypeScript, React, Three.js, Java y SQL. Proyectos: Atlas 3D de anatomía, TCare y Boxeo.">
 <meta property="og:url" content="https://david1cecilia-alt.github.io/">
 <meta property="og:image" content="https://david1cecilia-alt.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://david1cecilia-alt.github.io/og.png">
-<link rel="alternate" hreflang="es" href="https://david1cecilia-alt.github.io/?lang=es">
-<link rel="alternate" hreflang="en" href="https://david1cecilia-alt.github.io/?lang=en">
 <script>
-/* Idioma antes de pintar para evitar parpadeo: ?lang= > elección guardada > idioma del navegador (español si es es-*, inglés en otro caso). */
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
 (function () {
   var d = document.documentElement, l = null;
   d.classList.add('js');
@@ -26,6 +24,7 @@
   if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
   if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
   d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,678 +32,197 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<a class="skip" href="#sobre-mi"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+<body data-en-title="David Cecilia Iglesias · Portfolio">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#inicio" aria-label="Inicio" data-en-label="Home"><i aria-hidden="true"></i>D. Cecilia</a>
+    <a class="mark" href="index.html"><i aria-hidden="true"></i>D. Cecilia</a>
     <div class="top-right">
-      <nav aria-label="Secciones" data-en-label="Sections">
-        <a href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
-        <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
-        <a href="#ahora"><span lang="es">Ahora</span><span lang="en">Now</span></a>
-        <a href="#trayectoria"><span lang="es">Trayectoria</span><span lang="en">Experience</span></a>
-        <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="index.html" aria-current="page"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="index.html#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
         <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
         <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
       </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
     </div>
   </div>
 </header>
 
-<main id="inicio">
-  <section class="hero on-dark">
-    <canvas id="hero-dither" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div>
-        <div class="eyebrow">
-          <span class="dot">Madrid</span>
-          <span><span lang="es">2º de DAM</span><span lang="en">Cross-platform dev student</span></span>
-          <span>TypeScript · Java · SQL</span>
-        </div>
-        <h1><span>David</span><span>Cecilia</span><span class="last">Iglesias</span></h1>
-        <p class="typed" aria-hidden="true"><span class="prompt">&gt;</span><span id="typed-text">construyo apps con bases de datos, APIs e IA</span><span class="caret"></span></p>
-        <p class="lede">
-          <span lang="es">Desarrollador de aplicaciones multiplataforma en formación. Construyo aplicaciones con bases de datos, APIs e integración de IA.</span>
-          <span lang="en">Cross-platform application developer in training. I build applications with databases, APIs and AI integration.</span>
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
-          <a class="btn ghost" href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
+<main id="main">
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 220 120"><path pathLength="1" d="M20 18 V102 M20 18 H52 C88 18 104 38 104 60 C104 84 88 102 52 102 H20"/><path pathLength="1" d="M200 34 C190 22 176 16 160 16 C134 16 116 36 116 60 C116 86 134 104 160 104 C176 104 190 98 200 86"/></svg>
+  <span class="intro-name">David Cecilia · Portfolio</span>
+</div>
 
-      <div class="float-stage" aria-hidden="true">
-        <figure class="fcard f1" data-depth="1.2">
-          <img src="img/hotelapp2/vista-inicial-thumb.webp" width="440" height="315" alt="">
-          <figcaption><span>HotelApp</span><b>JavaFX</b></figcaption>
-        </figure>
-        <figure class="fcard f2" data-depth="2">
-          <img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="">
-          <figcaption><span>Mi Biblioteca</span><b>Android</b></figcaption>
-        </figure>
-        <figure class="fcard f3" data-depth="1.6">
-          <div class="term"><span class="dim">$ pytest &amp;&amp; node --test</span><span class="big">183</span><span class="ok">✓ tests passed</span></div>
-          <figcaption><span>Boxeo</span><b>PWA · Python</b></figcaption>
-        </figure>
-        <figure class="fcard f4" data-depth="0.8">
-          <div class="term"><span class="ok">● building</span><br><span class="big">TCare</span><span class="dim">React Native · Supabase</span></div>
-          <figcaption><span>TFG</span><b>2026–27</b></figcaption>
-        </figure>
+<section class="hero dark">
+  <div class="hero-stick">
+    <canvas data-dither='{"cell":7,"focusX":0,"focusY":0}' aria-hidden="true"></canvas>
+    <div class="gallery3d" aria-hidden="true">
+      <div class="g-card " style="--x:-30vw;--y:-20vh;--z0:-200px;--ry:18deg;--rz:-3deg;--w:22rem;"><img src="img/atlas/explorar-3d-thumb.webp" alt="" loading="eager"></div>
+      <div class="g-card phone" style="--x:33vw;--y:-14vh;--z0:-350px;--ry:-20deg;--rz:4deg;"><img src="img/boxeo/asalto-thumb.webp" alt="" loading="eager"></div>
+      <div class="g-card " style="--x:28vw;--y:24vh;--z0:-600px;--ry:-14deg;--rz:-2deg;--w:15rem;"><div class="g-term"><span class="dim">$ pytest &amp;&amp; node --test</span><b>183</b><span class="ok">✓ tests passed</span></div></div>
+      <div class="g-card hide-sm" style="--x:-34vw;--y:22vh;--z0:-750px;--ry:16deg;--rz:3deg;--w:20rem;"><img src="img/hotelapp2/vista-inicial-thumb.webp" alt="" loading="eager"></div>
+      <div class="g-card phone" style="--x:-8vw;--y:-30vh;--z0:-1000px;--ry:6deg;--rz:-5deg;"><img src="img/mibiblioteca/marcar-leido-thumb.webp" alt="" loading="eager"></div>
+      <div class="g-card hide-sm" style="--x:12vw;--y:30vh;--z0:-1150px;--ry:-8deg;--rz:2deg;--w:22rem;"><img src="img/atlas/test-3d-thumb.webp" alt="" loading="eager"></div>
+      <div class="g-card " style="--x:-26vw;--y:0vh;--z0:-1350px;--ry:20deg;--rz:-2deg;--w:24rem;"><img src="img/maniqui/01_jab.webp" alt="" loading="eager"></div>
+      <div class="g-card " style="--x:30vw;--y:2vh;--z0:-1500px;--ry:-18deg;--rz:3deg;--w:15rem;"><div class="g-term"><span class="ok">● building</span><b>TCare</b><span class="dim">React Native · Supabase · RLS</span></div></div>
+      <div class="g-card phone" style="--x:4vw;--y:-26vh;--z0:-1750px;--ry:0deg;--rz:4deg;"><img src="img/boxeo/entrenar-thumb.webp" alt="" loading="eager"></div>
+      <div class="g-card " style="--x:-6vw;--y:24vh;--z0:-1950px;--ry:4deg;--rz:-3deg;--w:22rem;"><img src="img/atlas/inicio-thumb.webp" alt="" loading="eager"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot">Madrid</span><span><span lang="es">Desarrollador junior</span><span lang="en">Junior developer</span></span><span>DAM · <span lang="es">Ciberseguridad</span><span lang="en">Cybersecurity</span></span></p>
+      <h1><span>David</span><span>Cecilia</span><span class="last">Iglesias</span></h1>
+      <p class="typed" aria-hidden="true"><span class="prompt">&gt;</span><span id="typed-text">construyo apps con bases de datos, APIs e IA</span><span class="caret"></span></p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
+        <a class="btn ghost" href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </div>
     </div>
-    <a class="scroll-cue" href="#sobre-mi"><span lang="es">Scroll</span><span lang="en">Scroll</span></a>
-  </section>
+    <div class="hero-end"><p><span lang="es">Aprendo construyendo. <em>Termino y publico.</em></span><span lang="en">I learn by building. <em>I finish and ship.</em></span></p></div>
+    <a class="scroll-cue" href="#quien">Scroll</a>
+  </div>
+</section>
 
-  <aside class="activity" aria-label="Actividad reciente en GitHub" data-en-label="Recent GitHub activity">
-    <div class="wrap">
-      <b>git log --oneline</b>
-      <ol>
-        <li><time datetime="2026-11-16">2026-11-16</time><span>NoticiasFP <em>· Android + Material</em></span></li>
-        <li><time datetime="2026-11-10">2026-11-10</time><span>MiBiblioteca <em>· Android + Room</em></span></li>
-        <li><time datetime="2026-10-30">2026-10-30</time><span>HotelApp · <span lang="es">Parte 2 · Filtros</span><span lang="en">Part 2 · Filters</span> <em>· JavaFX + XML</em></span></li>
-        <li><time datetime="2026-10-26">2026-10-26</time><span>boxeo-app <em>· PWA + Python</em></span></li>
-        <li><time datetime="2026-10-26">2026-10-26</time><span>HotelApp <em>· JavaFX + XML</em></span></li>
-        <li><time datetime="2026-10-18">2026-10-18</time><span>PromeHub-DataExchange <em>· CSV ↔ XML</em></span></li>
-        <li><time datetime="2026-06-29">2026-06-29</time><span><span lang="es">API REST de películas</span><span lang="en">Movies REST API</span> <em>· Node + MongoDB</em></span></li>
-      </ol>
+<section class="manifesto light" id="quien">
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="num">01</span><span><span lang="es">Quién soy</span><span lang="en">Who I am</span></span></p>
+    <div class="reveal">
+      <p class="big" lang="es">Desarrollo aplicaciones con bases de datos, APIs e IA. Me interesa sobre todo cómo <span class="mark-word">se mueven</span> y cómo <span class="mark-word d2">se protegen</span> los <span class="mark-word d3">datos</span>.</p>
+      <p class="big" lang="en">I build applications with databases, APIs and AI. What interests me most is how data <span class="mark-word">moves</span> and how it is <span class="mark-word d2">protected</span>, end to <span class="mark-word d3">end</span>.</p>
     </div>
-  </aside>
+    <p class="sub reveal"><span lang="es">Estudio Desarrollo de Aplicaciones Multiplataforma y, en paralelo, un programa de dos años en Ciberseguridad. He trabajado en inglés con equipos de muchos países.</span><span lang="en">I'm studying Cross-Platform Application Development and, in parallel, a two-year Cybersecurity programme. I've worked in English with teams from many countries.</span></p>
+    <ol class="values">
+      <li class="reveal"><span>01</span><div><b><span lang="es">Aprender construyendo</span><span lang="en">Learn by building</span></b><small><span lang="es">Cada cosa nueva la aprendo haciendo un proyecto con ella.</span><span lang="en">I learn every new thing by building a project with it.</span></small></div></li>
+      <li class="reveal"><span>02</span><div><b><span lang="es">Los datos, seguros</span><span lang="en">Data, kept safe</span></b><small><span lang="es">Roles, permisos y seguridad a nivel de fila desde el principio, no al final.</span><span lang="en">Roles, permissions and row-level security from the start, not at the end.</span></small></div></li>
+      <li class="reveal"><span>03</span><div><b><span lang="es">Terminar y publicar</span><span lang="en">Finish and ship</span></b><small><span lang="es">Los proyectos los termino, los pruebo y los dejo publicados.</span><span lang="en">I finish my projects, test them and leave them published.</span></small></div></li>
+    </ol>
+    <p class="reveal" style="margin-top:2.5rem"><a class="go" href="sobre-mi.html" style="text-decoration:none"><span lang="es">Más sobre mí</span><span lang="en">More about me</span></a></p>
+  </div>
+</section>
 
-  <!-- 01 · Sobre mí -->
-  <section class="block" id="sobre-mi">
-    <div class="wrap">
-      <div class="label reveal">
-        <span class="num">01</span>
-        <h2><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-      </div>
-      <div class="about reveal">
-        <div>
-          <p class="big" lang="es">Estudio Desarrollo de Aplicaciones Multiplataforma y, en paralelo, un programa de dos años en Ciberseguridad. Me interesa sobre todo <em>cómo se mueven y se protegen los datos</em>: bases de datos, APIs, automatización con IA y seguridad.</p>
-          <p class="big" lang="en">I'm studying Cross-Platform Application Development and, in parallel, a two-year Cybersecurity programme. What interests me most is <em>how data moves and how it is protected</em>: databases, APIs, AI automation and security.</p>
-          <p lang="es">Aprendo construyendo. Los proyectos de clase los termino y los publico, y en paralelo desarrollo los míos propios, como un asistente personal con IA que funciona en local.</p>
-          <p lang="en">I learn by building. I finish and publish my coursework projects, and alongside them I develop my own, such as a personal AI assistant that runs locally.</p>
-          <p lang="es">Fuera del código he trabajado como socorrista desde 2023 y he hecho voluntariado en Bélgica e Irlanda, donde me acostumbré a trabajar en inglés con gente de muchos países.</p>
-          <p lang="en">Outside of code, I've worked as a lifeguard since 2023 and volunteered in Belgium and Ireland, where I got used to working in English with people from many countries.</p>
-        </div>
-        <dl class="facts">
-          <dt><span lang="es">Base</span><span lang="en">Based in</span></dt><dd><span lang="es">Madrid, España</span><span lang="en">Madrid, Spain</span></dd>
-          <dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español nativo<br>Inglés nivel alto</span><span lang="en">Spanish (native)<br>English (advanced)</span></dd>
-          <dt><span lang="es">Busco</span><span lang="en">Looking for</span></dt><dd><span lang="es">Desarrollo de software, IA y ciberseguridad</span><span lang="en">Software development, AI and cybersecurity</span></dd>
-          <dt>Extra</dt><dd><span lang="es">Carnet de conducir y disponibilidad para viajar</span><span lang="en">Driving licence and willing to travel</span></dd>
-          <dt><span lang="es">Fuera</span><span lang="en">Off-screen</span></dt><dd><span lang="es">Viajar, deporte y cocina</span><span lang="en">Travel, sport and cooking</span></dd>
-        </dl>
-      </div>
+<section class="section dark" id="proyectos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="num">02</span><h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2></div>
+      <p><span lang="es">Los cuatro de los que más aprendí. Cada uno tiene su página con capturas y qué hice.</span><span lang="en">The four I learned the most from. Each has its own page with screens and what I did.</span></p>
     </div>
-  </section>
-
-  <!-- 02 · Proyectos -->
-  <section class="block wide" id="proyectos">
-    <div class="wrap">
-      <div class="label reveal">
-        <div>
-          <span class="num">02</span>
-          <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
-          <p><span lang="es">Código público en GitHub, de más a menos completo. Pulsa una tarjeta para ver la ficha.</span><span lang="en">Public code on GitHub, from most to least complete. Click a card to see the details.</span></p>
-        </div>
-        <div class="filters" role="group" aria-label="Filtrar por tecnología" data-en-label="Filter by technology">
-          <button type="button" data-f="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button>
-          <button type="button" data-f="java" aria-pressed="false">Java</button>
-          <button type="button" data-f="js" aria-pressed="false">JavaScript</button>
-          <button type="button" data-f="py" aria-pressed="false">Python</button>
-          <button type="button" data-f="db" aria-pressed="false"><span lang="es">Bases de datos</span><span lang="en">Databases</span></button>
-        </div>
+    
+    <a class="feat reveal" href="proyectos/atlas.html">
+      <div class="feat-media" data-tilt="6" aria-hidden="true"><div class="stack3d"><div class="s1" style="view-transition-name: cover-atlas"><img src="img/atlas/explorar-3d-thumb.webp" alt="" loading="lazy"></div><div class="s2 wide"><img src="img/atlas/test-3d-thumb.webp" alt="" loading="lazy"></div></div></div>
+      <div class="feat-body">
+        <p class="eyebrow"><span>01</span><span><span lang="es">Proyecto personal · 2026</span><span lang="en">Personal project · 2026</span></span></p>
+        <h3><span lang="es">Atlas 3D de anatomía</span><span lang="en">3D Anatomy Atlas</span></h3>
+        <p><span lang="es">Un atlas 3D del miembro inferior para estudiantes de Medicina y Fisioterapia: de la pelvis al tobillo por capas, con un banco de 350 preguntas.</span><span lang="en">A 3D atlas of the lower limb for Medicine and Physiotherapy students: from the pelvis to the ankle, layer by layer, with a bank of 350 questions.</span></p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Blender</span></div>
+        <span class="go"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
       </div>
-
-      <div>
-        <div class="cards" id="project-list">
-
-          <!-- Boxeo -->
-          <article class="card feature reveal" data-tags="js py db">
-            <div class="cover gen" aria-hidden="true">
-              <span class="cmd">pytest &amp;&amp; node --test</span>
-              <span class="title">Boxeo · voice coach</span>
-              <span class="out">✓ 183 tests passed · PWA offline</span>
-            </div>
-            <div class="card-body">
-              <h3><span lang="es">Boxeo · entrenador por voz</span><span lang="en">Boxing · voice coach</span></h3>
-              <p class="what" lang="es">Temporizador de asaltos que dicta combinaciones de boxeo en voz alta para entrenar en el saco o la sombra sin mirar la pantalla. Es una PWA instalable que funciona en el móvil sin conexión.</p>
-              <p class="what" lang="en">A round timer that calls out boxing combinations aloud, so you can train on the bag or shadowbox without looking at the screen. It's an installable PWA that works offline on your phone.</p>
-              <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PWA</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Proyecto personal</span><span lang="en">Personal project</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/boxeo-app"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Temporizador de asaltos que dicta combinaciones de boxeo en voz alta para entrenar en el saco o la sombra sin mirar la pantalla. Es una PWA instalable que funciona en el móvil sin conexión.</p>
-              <p class="what" lang="en">A round timer that calls out boxing combinations aloud, so you can train on the bag or shadowbox without looking at the screen. It's an installable PWA that works offline on your phone.</p>
-              <ul class="points" lang="es">
-                <li>Motor de reglas en Python como referencia y un port en JavaScript para que el móvil no necesite servidor; los dos leen los mismos datos JSON.</li>
-                <li>183 tests con pytest y node:test, incluidos los que comprueban que los dos motores se comportan igual. En CI solo se despliega si pasan.</li>
-                <li>Historial con gráficos SVG hechos a mano, valoración tras cada sesión y copia de seguridad en JSON. Servidor opcional con FastAPI y SQLite.</li>
-                <li>Pensada para usar con guantes: botones grandes, un color por fase y contraste AA.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>A rules engine in Python as the reference and a JavaScript port so the phone needs no server; both read the same JSON data.</li>
-                <li>183 tests with pytest and node:test, including tests that check both engines behave the same. CI only deploys when they pass.</li>
-                <li>History with hand-made SVG charts, a rating after each session and JSON backup. Optional server with FastAPI and SQLite.</li>
-                <li>Designed to be used with gloves on: large buttons, one colour per phase and AA contrast.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PWA</span></div></dd>
-                <dt>Tests</dt><dd><span lang="es">183, en CI con GitHub Actions</span><span lang="en">183, in CI with GitHub Actions</span></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Proyecto personal</span><span lang="en">Personal project</span></dd>
-              </dl>
-              <div class="sheet-links">
-                <a href="https://david1cecilia-alt.github.io/boxeo-app/" target="_blank" rel="noopener">↗ <span lang="es">Probar la app</span><span lang="en">Try the app</span></a>
-                <a href="https://github.com/david1cecilia-alt/boxeo-app" target="_blank" rel="noopener">↗ boxeo-app</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Autoescuelas -->
-          <article class="card reveal" data-tags="java db">
-            <div class="cover gen" aria-hidden="true">
-              <span class="cmd">mysql -u admin -p</span>
-              <span class="title">Autoescuelas Rápido</span>
-              <span class="out">3 roles · JDBC · DAO/VO · XSD</span>
-            </div>
-            <div class="card-body">
-              <h3><span lang="es">Autoescuelas Rápido</span><span lang="en">Autoescuelas Rápido · driving school</span></h3>
-              <p class="what" lang="es">Aplicación de gestión para una autoescuela con acceso por roles. Alumno, profesor y administrador entran con su propia autenticación y cada uno ve solo los datos que le corresponden.</p>
-              <p class="what" lang="en">A management application for a driving school with role-based access. Students, instructors and administrators log in with their own credentials and each one only sees the data that belongs to them.</p>
-              <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">XML/XSD</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Intermodular · DAM 1º</span><span lang="en">Capstone · year 1</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Aplicación de gestión para una autoescuela con acceso por roles. Alumno, profesor y administrador entran con su propia autenticación y cada uno ve solo los datos que le corresponden.</p>
-              <p class="what" lang="en">A management application for a driving school with role-based access. Students, instructors and administrators log in with their own credentials and each one only sees the data that belongs to them.</p>
-              <ul class="points" lang="es">
-                <li>Java con conexión a MySQL mediante JDBC, organizado en capas DAO y VO.</li>
-                <li>Menús jerárquicos según el rol: consultas, altas y bajas con control de acceso.</li>
-                <li>Exportación de datos a XML con esquema XSD propio, validado con JavaScript.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>Java connected to MySQL through JDBC, organised in DAO and VO layers.</li>
-                <li>Role-based hierarchical menus: queries, inserts and deletions with access control.</li>
-                <li>Data export to XML with a custom XSD schema, validated with JavaScript.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">XML/XSD</span></div></dd>
-                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas</span><span lang="en">3 people</span></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Proyecto intermodular, DAM 1º</span><span lang="en">Cross-module capstone project, year 1</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS" target="_blank" rel="noopener">↗ Proyecto_Intermodular_DSS</a></div>
-            </div>
-          </article>
-
-          <!-- PromeHub -->
-          <article class="card reveal" data-tags="java">
-            <div class="cover gen" aria-hidden="true">
-              <span class="cmd">mvn test</span>
-              <span class="title">PromeHub DataExchange</span>
-              <span class="out">✓ 38 test cases · CSV ↔ XML</span>
-            </div>
-            <div class="card-body">
-              <h3>PromeHub DataExchange</h3>
-              <p class="what" lang="es">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para intercambiar datos entre sistemas que usan formatos distintos.</p>
-              <p class="what" lang="en">A tool that converts a video game catalogue between CSV and XML in both directions, so systems that use different formats can exchange data.</p>
-              <div class="tags"><span class="tag">Java</span><span class="tag">JAXB</span><span class="tag">Maven</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Team leader · DAM 2º</span><span lang="en">Team lead · year 2</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/PromeHub-DataExchange"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para intercambiar datos entre sistemas que usan formatos distintos.</p>
-              <p class="what" lang="en">A tool that converts a video game catalogue between CSV and XML in both directions, so systems that use different formats can exchange data.</p>
-              <ul class="points" lang="es">
-                <li>Coordiné el equipo como team leader.</li>
-                <li>Serialización y deserialización XML con JAXB, proyecto gestionado con Maven.</li>
-                <li>38 casos de prueba documentados y superados, con registro de errores corregidos.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>I coordinated the team as team lead.</li>
-                <li>XML serialisation and deserialisation with JAXB, project managed with Maven.</li>
-                <li>38 documented and passing test cases, with a log of fixed bugs.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">JAXB</span><span class="tag">Maven</span></div></dd>
-                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">4 personas (team leader)</span><span lang="en">4 people (team lead)</span></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">DAM 2º</span><span lang="en">Year 2</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/PromeHub-DataExchange" target="_blank" rel="noopener">↗ PromeHub-DataExchange</a></div>
-            </div>
-          </article>
-
-          <!-- HotelApp -->
-          <article class="card reveal" data-tags="java">
-            <div class="cover"><img src="img/hotelapp/disponible-thumb.webp" width="440" height="299" alt="" loading="lazy"></div>
-            <div class="card-body">
-              <h3><span lang="es">HotelApp · Reservas</span><span lang="en">HotelApp · Bookings</span></h3>
-              <p class="what" lang="es">Aplicación de escritorio que carga las habitaciones y reservas de un hotel desde un fichero XML y las muestra en tablas. Al buscar una habitación por número indica su estado (disponible, ocupada o en mantenimiento) y filtra sus reservas.</p>
-              <p class="what" lang="en">A desktop application that loads a hotel's rooms and bookings from an XML file and shows them in tables. When you search for a room by number, it shows its status (available, occupied or under maintenance) and filters its bookings.</p>
-              <div class="tags"><span class="tag">Java 21</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Desarrollo de Interfaces</span><span lang="en">UI Development</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/hotel-reservas-javafx"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Aplicación de escritorio que carga las habitaciones y reservas de un hotel desde un fichero XML y las muestra en tablas. Al buscar una habitación por número indica su estado (disponible, ocupada o en mantenimiento) y filtra sus reservas.</p>
-              <p class="what" lang="en">A desktop application that loads a hotel's rooms and bookings from an XML file and shows them in tables. When you search for a room by number, it shows its status (available, occupied or under maintenance) and filters its bookings.</p>
-              <div class="shots">
-                <a href="img/hotelapp/disponible.webp" target="_blank" rel="noopener"><img src="img/hotelapp/disponible-thumb.webp" width="440" height="299" alt="HotelApp buscando la habitación 112: aparece como disponible y se filtra su reserva" data-en-alt="HotelApp searching for room 112: it shows as available and its booking is filtered" loading="lazy"></a>
-                <a href="img/hotelapp/ocupada.webp" target="_blank" rel="noopener"><img src="img/hotelapp/ocupada-thumb.webp" width="440" height="299" alt="Búsqueda de una habitación ocupada" data-en-alt="Searching for an occupied room" loading="lazy"></a>
-                <a href="img/hotelapp/no-existe.webp" target="_blank" rel="noopener"><img src="img/hotelapp/no-existe-thumb.webp" width="440" height="299" alt="Aviso al buscar una habitación que no existe" data-en-alt="Warning when searching for a room that does not exist" loading="lazy"></a>
-                <a href="img/hotelapp/mantenimiento.webp" target="_blank" rel="noopener"><img src="img/hotelapp/mantenimiento-thumb.webp" width="440" height="299" alt="Habitación en mantenimiento" data-en-alt="Room under maintenance" loading="lazy"></a>
-              </div>
-              <p class="shots-cap"><span lang="es">Habitación disponible, ocupada, inexistente y en mantenimiento. Pulsa una para verla a tamaño completo.</span><span lang="en">Available, occupied, non-existent and under-maintenance room. Click one to see it full size.</span></p>
-              <ul class="points" lang="es">
-                <li>Interfaz en JavaFX con FXML y la lógica en un controlador separado.</li>
-                <li>Lectura del XML con DOM, compatible con el formato antiguo y el actual de los datos.</li>
-                <li>Avisos para números no válidos y habitaciones inexistentes.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>JavaFX interface with FXML and the logic in a separate controller.</li>
-                <li>XML parsed with DOM, compatible with both the old and the current data format.</li>
-                <li>Warnings for invalid numbers and rooms that don't exist.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Java 21</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Desarrollo de Interfaces, DAM 2º</span><span lang="en">User Interface Development, year 2</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/hotel-reservas-javafx" target="_blank" rel="noopener">↗ hotel-reservas-javafx</a></div>
-            </div>
-          </article>
-
-          <!-- HotelApp 2 -->
-          <article class="card reveal" data-tags="java">
-            <div class="cover"><img src="img/hotelapp2/filtro-accesibles-y-busqueda.webp" width="792" height="576" alt="" loading="lazy"></div>
-            <div class="card-body">
-              <h3><span lang="es">HotelApp · Parte 2 · Filtros</span><span lang="en">HotelApp · Part 2 · Filters</span></h3>
-              <p class="what" lang="es">Segunda parte de HotelApp: la tabla de habitaciones se filtra al instante por estado, capacidad mínima y accesibilidad, con un contador de resultados. Mantiene la búsqueda por número de habitación.</p>
-              <p class="what" lang="en">The second part of HotelApp: the rooms table filters instantly by status, minimum capacity and accessibility, with a results counter. Searching by room number still works.</p>
-              <div class="tags"><span class="tag">Java 17</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Desarrollo de Interfaces</span><span lang="en">UI Development</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/hotel-reservas-javafx-parte-2"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Segunda parte de HotelApp: la tabla de habitaciones se filtra al instante por estado, capacidad mínima y accesibilidad, con un contador de resultados. Mantiene la búsqueda por número de habitación.</p>
-              <p class="what" lang="en">The second part of HotelApp: the rooms table filters instantly by status, minimum capacity and accessibility, with a results counter. Searching by room number still works.</p>
-              <div class="shots">
-                <a href="img/hotelapp2/filtro-accesibles-y-busqueda.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/filtro-accesibles-y-busqueda.webp" width="792" height="576" alt="HotelApp con el filtro Solo accesibles activo (10 de 30 habitaciones) y la habitación 120 encontrada como disponible" data-en-alt="HotelApp with the Accessible only filter on (10 of 30 rooms) and room 120 found as available" loading="lazy"></a>
-                <a href="img/hotelapp2/vista-inicial.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/vista-inicial-thumb.webp" width="440" height="315" alt="Vista inicial con las 30 habitaciones y los filtros sin aplicar" data-en-alt="Initial view with all 30 rooms and no filters applied" loading="lazy"></a>
-                <a href="img/hotelapp2/filtros-estado-capacidad.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/filtros-estado-capacidad-thumb.webp" width="440" height="319" alt="Filtros por estado disponible y capacidad mínima 2: 14 de 30 habitaciones" data-en-alt="Filters for available status and minimum capacity 2: 14 of 30 rooms" loading="lazy"></a>
-                <a href="img/hotelapp2/busqueda-con-filtros.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/busqueda-con-filtros-thumb.webp" width="440" height="307" alt="Búsqueda de la habitación 120 con filtros activos" data-en-alt="Searching for room 120 with filters on" loading="lazy"></a>
-              </div>
-              <p class="shots-cap"><span lang="es">Filtro por accesibilidad con búsqueda, vista inicial, estado y capacidad, y búsqueda con filtros. Pulsa una para verla a tamaño completo.</span><span lang="en">Accessibility filter with search, initial view, status and capacity, and search with filters. Click one to see it full size.</span></p>
-              <ul class="points" lang="es">
-                <li>ComboBox, Spinner y CheckBox conectados con listeners de propiedades, sin botón de aplicar.</li>
-                <li>FilteredList con un único Predicate que combina los tres filtros sin tocar la lista original.</li>
-                <li>La búsqueda se hace sobre las 30 habitaciones y, si la encontrada estaba oculta por los filtros, los limpia sola.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>ComboBox, Spinner and CheckBox wired with property listeners, with no apply button.</li>
-                <li>A FilteredList with a single Predicate that combines the three filters without touching the original list.</li>
-                <li>Search runs over all 30 rooms and, if the room found was hidden by the filters, it clears them automatically.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Java 17</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Desarrollo de Interfaces, DAM 2º</span><span lang="en">User Interface Development, year 2</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/hotel-reservas-javafx-parte-2" target="_blank" rel="noopener">↗ hotel-reservas-javafx-parte-2</a></div>
-            </div>
-          </article>
-
-          <!-- Mi Biblioteca -->
-          <article class="card reveal" data-tags="java db">
-            <div class="cover phones">
-              <img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="" loading="lazy">
-              <img src="img/mibiblioteca/busqueda-thumb.webp" width="240" height="534" alt="" loading="lazy">
-              <img src="img/mibiblioteca/deshacer-thumb.webp" width="240" height="534" alt="" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3><span lang="es">Mi Biblioteca</span><span lang="en">My Library</span></h3>
-              <p class="what" lang="es">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos por título y borrarlos con opción de deshacer. Los datos se guardan en el móvil y siguen ahí al cerrar la app.</p>
-              <p class="what" lang="en">An Android app to keep a personal library: add books, mark them as read, search them by title and delete them with an undo option. Data is stored on the phone and stays there after closing the app.</p>
-              <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Room</span><span class="tag">SQLite</span><span class="tag">Material 3</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Equipo de 3 · DAM 2º</span><span lang="en">Team of 3 · year 2</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos por título y borrarlos con opción de deshacer. Los datos se guardan en el móvil y siguen ahí al cerrar la app.</p>
-              <p class="what" lang="en">An Android app to keep a personal library: add books, mark them as read, search them by title and delete them with an undo option. Data is stored on the phone and stays there after closing the app.</p>
-              <div class="shots phone">
-                <a href="img/mibiblioteca/marcar-leido.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="Lista de libros con uno marcado como leído y el contador actualizado" data-en-alt="Book list with one marked as read and the counter updated" loading="lazy"></a>
-                <a href="img/mibiblioteca/confirmar-borrado.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/confirmar-borrado-thumb.webp" width="240" height="534" alt="Diálogo de confirmación antes de borrar un libro" data-en-alt="Confirmation dialog before deleting a book" loading="lazy"></a>
-                <a href="img/mibiblioteca/deshacer.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/deshacer-thumb.webp" width="240" height="534" alt="Libro borrado con la opción Deshacer en la parte inferior" data-en-alt="Deleted book with the Undo option at the bottom" loading="lazy"></a>
-                <a href="img/mibiblioteca/busqueda.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/busqueda-thumb.webp" width="240" height="534" alt="Búsqueda de libros por título desde la barra superior" data-en-alt="Searching books by title from the top bar" loading="lazy"></a>
-              </div>
-              <p class="shots-cap"><span lang="es">Marcar como leído, confirmar borrado, deshacer y búsqueda. Pulsa una para verla a tamaño completo.</span><span lang="en">Mark as read, confirm deletion, undo and search. Click one to see it full size.</span></p>
-              <ul class="points" lang="es">
-                <li>Persistencia con Room sobre SQLite: entidad, DAO con consultas, altas, cambios y bajas, y base de datos singleton.</li>
-                <li>Migración de esquema de la versión 1 a la 2 para añadir una columna de valoración sin perder los datos.</li>
-                <li>Todo el acceso a datos va en un hilo secundario con ExecutorService y la interfaz se actualiza en el hilo principal.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>Persistence with Room on SQLite: entity, DAO with queries, inserts, updates and deletes, and a singleton database.</li>
-                <li>Schema migration from version 1 to 2 to add a rating column without losing data.</li>
-                <li>All data access runs on a background thread with ExecutorService and the UI updates on the main thread.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Room</span><span class="tag">SQLite</span><span class="tag">Material 3</span></div></dd>
-                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas</span><span lang="en">3 people</span></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Programación Multimedia y Dispositivos Móviles, DAM 2º</span><span lang="en">Multimedia and Mobile Programming, year 2</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity" target="_blank" rel="noopener">↗ MiBiblioteca-Activity</a></div>
-            </div>
-          </article>
-
-          <!-- Noticias FP -->
-          <article class="card reveal" data-tags="java">
-            <div class="cover gen" aria-hidden="true">
-              <span class="cmd">./gradlew assembleDebug</span>
-              <span class="title">Noticias FP</span>
-              <span class="out">Material Design · RecyclerView · Drawer</span>
-            </div>
-            <div class="card-body">
-              <h3><span lang="es">Noticias FP</span><span lang="en">Noticias FP · news app</span></h3>
-              <p class="what" lang="es">App Android de noticias construida con componentes de Material Design. Las noticias se muestran en tarjetas por categoría y se pueden filtrar por sección, guardar como favoritas y publicar nuevas.</p>
-              <p class="what" lang="en">An Android news app built with Material Design components. News items appear as cards by category and can be filtered by section, saved as favourites and published.</p>
-              <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Material Design</span><span class="tag">RecyclerView</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Equipo de 3 · DAM 2º</span><span lang="en">Team of 3 · year 2</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/NoticiasFP"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">App Android de noticias construida con componentes de Material Design. Las noticias se muestran en tarjetas por categoría y se pueden filtrar por sección, guardar como favoritas y publicar nuevas.</p>
-              <p class="what" lang="en">An Android news app built with Material Design components. News items appear as cards by category and can be filtered by section, saved as favourites and published.</p>
-              <ul class="points" lang="es">
-                <li>Menú lateral (Navigation Drawer) con secciones y un contador de favoritas en la cabecera.</li>
-                <li>Tarjetas con chips de categoría en un RecyclerView y botón flotante extendido que se encoge al hacer scroll.</li>
-                <li>La sección elegida se conserva al girar la pantalla, y publicar o abrir una noticia muestra un Snackbar.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>Side menu (Navigation Drawer) with sections and a favourites counter in the header.</li>
-                <li>Cards with category chips in a RecyclerView and an extended floating button that shrinks on scroll.</li>
-                <li>The selected section survives screen rotation, and publishing or opening a news item shows a Snackbar.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Material Design</span><span class="tag">RecyclerView</span></div></dd>
-                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas</span><span lang="en">3 people</span></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Programación Multimedia y Dispositivos Móviles, DAM 2º</span><span lang="en">Multimedia and Mobile Programming, year 2</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/NoticiasFP" target="_blank" rel="noopener">↗ NoticiasFP</a></div>
-            </div>
-          </article>
-
-          <!-- API REST -->
-          <article class="card reveal" data-tags="js db">
-            <div class="cover gen" aria-hidden="true">
-              <span class="cmd">curl -X GET /api/movies</span>
-              <span class="title">REST API</span>
-              <span class="out">200 OK · CRUD · MongoDB</span>
-            </div>
-            <div class="card-body">
-              <h3><span lang="es">API REST de películas</span><span lang="en">Movies REST API</span></h3>
-              <p class="what" lang="es">API con operaciones CRUD completas sobre un catálogo de películas, persistido en una base de datos documental.</p>
-              <p class="what" lang="en">An API with full CRUD operations on a movie catalogue, persisted in a document database.</p>
-              <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity · year 1</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">API con operaciones CRUD completas sobre un catálogo de películas, persistido en una base de datos documental.</p>
-              <p class="what" lang="en">An API with full CRUD operations on a movie catalogue, persisted in a document database.</p>
-              <ul class="points" lang="es">
-                <li>Servidor en Node.js con Express y rutas REST.</li>
-                <li>Persistencia en MongoDB.</li>
-              </ul>
-              <ul class="points" lang="en">
-                <li>Node.js server with Express and REST routes.</li>
-                <li>Persistence in MongoDB.</li>
-              </ul>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity, year 1</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql" target="_blank" rel="noopener">↗ proyecto5-katas-nosql</a></div>
-            </div>
-          </article>
-
-          <!-- Rutas & Ruedas -->
-          <article class="card minor reveal" data-tags="web">
-            <div class="card-body">
-              <h3>Rutas &amp; Ruedas</h3>
-              <p class="what" lang="es">Web de viajes maquetada a mano con HTML5 y CSS.</p>
-              <p class="what" lang="en">A travel website hand-coded with HTML5 and CSS.</p>
-              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">DAM 1º</span><span lang="en">Year 1</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/Proyecto_Viajes"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Web de viajes maquetada a mano con HTML5 y CSS.</p>
-              <p class="what" lang="en">A travel website hand-coded with HTML5 and CSS.</p>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span></div></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">DAM 1º</span><span lang="en">Year 1</span></dd>
-              </dl>
-              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/Proyecto_Viajes" target="_blank" rel="noopener">↗ Proyecto_Viajes</a></div>
-            </div>
-          </article>
-
-          <!-- Katas -->
-          <article class="card minor reveal" data-tags="py js db">
-            <div class="card-body">
-              <h3><span lang="es">Katas de programación</span><span lang="en">Coding katas</span></h3>
-              <p class="what" lang="es">Ejercicios de práctica: 40 katas de Python, JavaScript (DOM, ES6 y asincronía) y consultas SQL.</p>
-              <p class="what" lang="en">Practice exercises: 40 katas in Python, JavaScript (DOM, ES6 and async) and SQL queries.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
-              <div class="card-foot">
-                <span class="ctx"><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity · year 1</span></span>
-                <a class="open" href="https://github.com/david1cecilia-alt/proyecto3-katas-python"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
-              </div>
-            </div>
-            <div class="detail">
-              <p class="what" lang="es">Ejercicios de práctica: 40 katas de Python, JavaScript (DOM, ES6 y asincronía) y consultas SQL.</p>
-              <p class="what" lang="en">Practice exercises: 40 katas in Python, JavaScript (DOM, ES6 and async) and SQL queries.</p>
-              <dl>
-                <dt>Stack</dt><dd><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div></dd>
-                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity, year 1</span></dd>
-              </dl>
-              <div class="sheet-links">
-                <a href="https://github.com/david1cecilia-alt/proyecto3-katas-python" target="_blank" rel="noopener">↗ Python</a>
-                <a href="https://github.com/david1cecilia-alt/proyecto2-katas-javascript" target="_blank" rel="noopener">↗ JavaScript</a>
-                <a href="https://github.com/david1cecilia-alt/proyecto4-katas-sql" target="_blank" rel="noopener">↗ SQL</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <p class="empty-filter" id="empty-filter" hidden><span lang="es">No hay proyectos con esa tecnología todavía.</span><span lang="en">No projects with that technology yet.</span></p>
+    </a>
+    <a class="feat flip reveal" href="proyectos/boxeo.html">
+      <div class="feat-media" data-tilt="6" aria-hidden="true"><div class="stack3d"><div class="s1" style="view-transition-name: cover-boxeo"><img src="img/maniqui/01_jab.webp" alt="" loading="lazy"></div><div class="s2"><img src="img/boxeo/asalto-thumb.webp" alt="" loading="lazy"></div></div></div>
+      <div class="feat-body">
+        <p class="eyebrow"><span>02</span><span><span lang="es">Proyecto personal · 2026</span><span lang="en">Personal project · 2026</span></span></p>
+        <h3><span lang="es">Boxeo · entrenador por voz</span><span lang="en">Boxing · voice coach</span></h3>
+        <p><span lang="es">Un temporizador de asaltos que dicta combinaciones en voz alta para entrenar en el saco sin mirar la pantalla. PWA instalable que funciona sin conexión.</span><span lang="en">A round timer that calls out combinations aloud so you can train on the bag without looking at the screen. An installable PWA that works offline.</span></p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">PWA</span><span class="tag">183 tests</span></div>
+        <span class="go"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
       </div>
+    </a>
+    <a class="feat reveal" href="proyectos/tcare.html">
+      <div class="feat-media" data-tilt="6" aria-hidden="true"><div class="stack3d"><div class="s1" style="view-transition-name: cover-tcare"><div class="gen"><span class="cmd">expo start</span><span class="title">TCare</span><span class="out">RLS · roles · CI</span></div></div></div></div>
+      <div class="feat-body">
+        <p class="eyebrow"><span>03</span><span><span lang="es">Proyecto de fin de grado · 2026–27</span><span lang="en">Final degree project · 2026–27</span></span></p>
+        <h3><span lang="es">TCare</span><span lang="en">TCare</span></h3>
+        <p><span lang="es">App móvil para cuidadores de personas con Alzheimer o dependencia: organizar el cuidado entre varias personas y reducir el estrés del día a día.</span><span lang="en">A mobile app for carers of people with Alzheimer's or other dependency needs: share the care between several people and reduce day-to-day stress.</span></p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">React Native</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span></div>
+        <span class="go"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
+      </div>
+    </a>
+    <a class="feat flip reveal" href="proyectos/hotelapp.html">
+      <div class="feat-media" data-tilt="6" aria-hidden="true"><div class="stack3d"><div class="s1" style="view-transition-name: cover-hotelapp"><img src="img/hotelapp/disponible-thumb.webp" alt="" loading="lazy"></div><div class="s2 wide"><img src="img/hotelapp2/filtros-estado-capacidad-thumb.webp" alt="" loading="lazy"></div></div></div>
+      <div class="feat-body">
+        <p class="eyebrow"><span>04</span><span><span lang="es">Desarrollo de Interfaces · DAM 2º</span><span lang="en">UI Development · year 2</span></span></p>
+        <h3><span lang="es">HotelApp</span><span lang="en">HotelApp</span></h3>
+        <p><span lang="es">Aplicación de escritorio en JavaFX para consultar habitaciones y reservas de un hotel desde XML, con búsqueda y filtros al instante.</span><span lang="en">A JavaFX desktop application to browse a hotel’s rooms and bookings from XML, with instant search and filters.</span></p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">XML</span></div>
+        <span class="go"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
+      </div>
+    </a>
+    <div class="sec-head reveal" style="margin-top:5rem">
+      <div><span class="num">03</span><h2 style="font-size:clamp(2rem,5vw,3.6rem)"><span lang="es">Más proyectos</span><span lang="en">More projects</span></h2></div>
     </div>
-  </section>
-
-  <!-- 03 · En marcha -->
-  <section class="block" id="ahora">
-    <div class="wrap">
-      <div class="label reveal">
-        <span class="num">03</span>
-        <h2><span lang="es">En marcha</span><span lang="en">In progress</span></h2>
-        <p><span lang="es">Lo que estoy construyendo ahora y lo que viene después.</span><span lang="en">What I'm building now and what comes next.</span></p>
-      </div>
-      <div class="bench">
-        <article class="wip featured reveal">
-          <span class="status doing"><span lang="es">En desarrollo</span><span lang="en">In development</span></span>
-          <h3>Jarvis</h3>
-          <p lang="es">Asistente personal con IA que funciona en local, sin servicios de suscripción. Reconoce mi cara por cámara y me saluda, me hace preguntas y guarda las respuestas en Obsidian, y crea recordatorios en Google Calendar.</p>
-          <p lang="en">A personal AI assistant that runs locally, with no subscription services. It recognises my face through the camera and greets me, asks me questions and saves the answers in Obsidian, and creates reminders in Google Calendar.</p>
-          <p class="stackline"><span lang="es">Visión por computador · modelos propios · Obsidian · Google Calendar API</span><span lang="en">Computer vision · local models · Obsidian · Google Calendar API</span></p>
-        </article>
-        <article class="wip reveal">
-          <span class="status doing"><span lang="es">En desarrollo</span><span lang="en">In development</span></span>
-          <h3>TCare</h3>
-          <p lang="es">App móvil para cuidadores de personas con Alzheimer o dependencia, mi proyecto de fin de grado. Ya tiene autenticación con sesión cifrada, salas compartidas por paciente con roles, base de datos con RLS y funciones RPC, y CI con pruebas de base de datos. Ahora: medicación con recordatorios, geovalla y alertas push.</p>
-          <p lang="en">A mobile app for carers of people with Alzheimer's or other dependency needs, and my final degree project. It already has authentication with an encrypted session, shared rooms per patient with roles, a database with RLS and RPC functions, and CI with database tests. Next up: medication reminders, geofencing and push alerts.</p>
-          <p class="stackline"><span lang="es">TypeScript · React Native (Expo) · Supabase · PostgreSQL · repo privado hasta la entrega</span><span lang="en">TypeScript · React Native (Expo) · Supabase · PostgreSQL · private repo until submission</span></p>
-        </article>
-        <article class="wip reveal">
-          <span class="status plan"><span lang="es">Siguientes</span><span lang="en">Up next</span></span>
-          <ul class="queue">
-            <li><span lang="es">Compartir archivos con cifrado de extremo a extremo</span><span lang="en">End-to-end encrypted file sharing</span><small><span lang="es">Seguridad y criptografía aplicada</span><span lang="en">Applied security and cryptography</span></small></li>
-            <li><span lang="es">Honeypot con panel en tiempo real</span><span lang="en">Honeypot with a real-time dashboard</span><small><span lang="es">Detección y visualización de ataques</span><span lang="en">Attack detection and visualisation</span></small></li>
-            <li><span lang="es">Vigilante de la red doméstica</span><span lang="en">Home network watchdog</span><small><span lang="es">Inventario y alertas de dispositivos</span><span lang="en">Device inventory and alerts</span></small></li>
-            <li><span lang="es">App offline-first con CRDT</span><span lang="en">Offline-first app with CRDTs</span><small><span lang="es">Sincronización sin conflictos</span><span lang="en">Conflict-free sync</span></small></li>
-          </ul>
-        </article>
-      </div>
+    <div class="more">
+      <a class="mcard reveal" href="proyectos/mibiblioteca.html" data-tilt="5">
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="k"><span lang="es">Android · DAM 2º</span><span lang="en">Android · year 2</span></span>
+        <h3><span lang="es">Mi Biblioteca</span><span lang="en">My Library</span></h3>
+        <p><span lang="es">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos y borrarlos con opción de deshacer.</span><span lang="en">An Android app to keep a personal library: add books, mark them as read, search them and delete them with an undo option.</span></p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Room</span><span class="tag">SQLite</span></div>
+      </a>
+      <a class="mcard reveal" href="proyectos/promehub.html" data-tilt="5">
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="k"><span lang="es">Team leader · DAM 2º</span><span lang="en">Team lead · year 2</span></span>
+        <h3><span lang="es">PromeHub DataExchange</span><span lang="en">PromeHub DataExchange</span></h3>
+        <p><span lang="es">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para que sistemas con formatos distintos se entiendan.</span><span lang="en">A tool that converts a video game catalogue between CSV and XML in both directions, so systems with different formats can exchange data.</span></p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">JAXB</span><span class="tag">Maven</span></div>
+      </a>
+      <a class="mcard reveal" href="proyectos/autoescuelas.html" data-tilt="5">
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="k"><span lang="es">Intermodular · DAM 1º</span><span lang="en">Capstone · year 1</span></span>
+        <h3><span lang="es">Autoescuelas Rápido</span><span lang="en">Autoescuelas Rápido</span></h3>
+        <p><span lang="es">Aplicación de gestión para una autoescuela con acceso por roles: alumno, profesor y administrador ven solo los datos que les corresponden.</span><span lang="en">A management application for a driving school with role-based access: students, instructors and administrators only see their own data.</span></p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span></div>
+      </a>
+      <a class="mcard reveal" href="https://github.com/david1cecilia-alt/NoticiasFP" target="_blank" rel="noopener" data-tilt="5">
+        <span class="arrow" aria-hidden="true">↗</span>
+        <span class="k"><span lang="es">Android · DAM 2º</span><span lang="en">Android · year 2</span></span>
+        <h3><span lang="es">Noticias FP</span><span lang="en">Noticias FP</span></h3>
+        <p><span lang="es">App Android de noticias con Material Design: tarjetas por categoría, favoritas y publicación.</span><span lang="en">An Android news app with Material Design: cards by category, favourites and publishing.</span></p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Material</span></div>
+      </a>
+      <a class="mcard reveal" href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql" target="_blank" rel="noopener" data-tilt="5">
+        <span class="arrow" aria-hidden="true">↗</span>
+        <span class="k"><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity · year 1</span></span>
+        <h3><span lang="es">API REST de películas</span><span lang="en">Movies REST API</span></h3>
+        <p><span lang="es">API con CRUD completo sobre un catálogo de películas en MongoDB.</span><span lang="en">An API with full CRUD on a movie catalogue in MongoDB.</span></p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+      </a>
+      <a class="mcard reveal" href="https://github.com/david1cecilia-alt/proyecto3-katas-python" target="_blank" rel="noopener" data-tilt="5">
+        <span class="arrow" aria-hidden="true">↗</span>
+        <span class="k"><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity · year 1</span></span>
+        <h3><span lang="es">Katas de programación</span><span lang="en">Coding katas</span></h3>
+        <p><span lang="es">40 ejercicios de Python, JavaScript y SQL.</span><span lang="en">40 exercises in Python, JavaScript and SQL.</span></p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 04 · Trayectoria -->
-  <section class="block" id="trayectoria">
-    <div class="wrap">
-      <div class="label reveal">
-        <span class="num">04</span>
-        <h2><span lang="es">Trayectoria</span><span lang="en">Experience</span></h2>
-        <p><span lang="es">Experiencia y formación, de lo más reciente a lo más antiguo.</span><span lang="en">Work and education, most recent first.</span></p>
-      </div>
-      <div class="reveal">
-        <div class="legend"><span class="lw"><span lang="es">Trabajo</span><span lang="en">Work</span></span><span><span lang="es">Formación</span><span lang="en">Education</span></span></div>
-        <ol class="timeline">
-          <li class="work">
-            <span class="when">2026</span>
-            <h3><span lang="es">Desarrollador de aplicaciones e IA (prácticas)</span><span lang="en">Application and AI developer (internship)</span></h3>
-            <span class="where">Oursmovement</span>
-            <p lang="es">Desarrollé la lógica y la interfaz de una app real para personalizar el diseño de productos y venderlos. Hice mantenimiento y mejoras funcionales, incluida la optimización del rendimiento, trabajando en equipo con metodología ágil y desarrollo asistido por IA en Google Antigravity.</p>
-            <p lang="en">I built the logic and the interface of a real app for customising product designs and selling them. I handled maintenance and feature improvements, including performance optimisation, working in a team with an agile methodology and AI-assisted development in Google Antigravity.</p>
-          </li>
-          <li>
-            <span class="when"><span lang="es">2025 – actualidad</span><span lang="en">2025 – present</span></span>
-            <h3><span lang="es">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</span><span lang="en">Higher Technician Diploma in Cross-Platform Application Development (DAM)</span></h3>
-            <span class="where">Prometeo by ThePower · Madrid</span>
-            <p lang="es">Java, bases de datos SQL y desarrollo web con HTML5, CSS y JavaScript.</p>
-            <p lang="en">Java, SQL databases and web development with HTML5, CSS and JavaScript.</p>
-          </li>
-          <li>
-            <span class="when"><span lang="es">2025 – actualidad</span><span lang="en">2025 – present</span></span>
-            <h3><span lang="es">Programa de especialización en Ciberseguridad (2 años)</span><span lang="en">Cybersecurity specialisation programme (2 years)</span></h3>
-            <span class="where">Prometeo by ThePower</span>
-            <p lang="es">Primer curso completado: programación en Python y JavaScript, bases de datos SQL y NoSQL y una API REST con Node.js y MongoDB. Ahora en el segundo curso, centrado en ciberseguridad aplicada.</p>
-            <p lang="en">First year completed: programming in Python and JavaScript, SQL and NoSQL databases and a REST API with Node.js and MongoDB. Now in the second year, focused on applied cybersecurity.</p>
-          </li>
-          <li class="work">
-            <span class="when">2025</span>
-            <h3><span lang="es">Voluntariado internacional</span><span lang="en">International volunteering</span></h3>
-            <span class="where"><span lang="es">Worldpackers · Bélgica e Irlanda</span><span lang="en">Worldpackers · Belgium and Ireland</span></span>
-            <p lang="es">Recepción, reservas y coordinación de tareas con equipos de distintas nacionalidades, trabajando a diario en inglés.</p>
-            <p lang="en">Reception, bookings and task coordination with teams of different nationalities, working in English every day.</p>
-          </li>
-          <li class="work">
-            <span class="when">2023 – 2026</span>
-            <h3><span lang="es">Socorrista</span><span lang="en">Lifeguard</span></h3>
-            <span class="where">Piscinas Sánchez · Madrid</span>
-            <p lang="es">Prevención, primeros auxilios y atención al público cada verano.</p>
-            <p lang="en">Prevention, first aid and customer service every summer.</p>
-          </li>
-          <li>
-            <span class="when">2022 – 2024</span>
-            <h3><span lang="es">Bachillerato Tecnológico</span><span lang="en">Baccalaureate in Science and Technology</span></h3>
-            <span class="where">IES Juan Ramón Jiménez · Madrid</span>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
+<section class="light" aria-label="Stack">
+  <div class="marquee"><div class="marquee-track"><span>TypeScript</span><span>React</span><span>Three.js</span><span>React Native</span><span>Java</span><span>Python</span><span>SQL</span><span>Supabase</span><span>PostgreSQL</span><span>JavaFX</span><span>Android</span><span>Node.js</span><span>Blender</span><span>GitHub Actions</span><span>TypeScript</span><span>React</span><span>Three.js</span><span>React Native</span><span>Java</span><span>Python</span><span>SQL</span><span>Supabase</span><span>PostgreSQL</span><span>JavaFX</span><span>Android</span><span>Node.js</span><span>Blender</span><span>GitHub Actions</span></div></div>
+</section>
 
-  <!-- 05 · Stack -->
-  <section class="block" id="stack">
-    <div class="wrap">
-      <div class="label reveal">
-        <span class="num">05</span>
-        <h2>Stack</h2>
-        <p><span lang="es">Cada tecnología enlaza con el proyecto donde la he usado.</span><span lang="en">Each technology points to the project where I used it.</span></p>
-      </div>
-      <div class="stack reveal">
-        <div class="stack-row"><h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3><div class="skills">
-          <span class="skill">TypeScript <small>TCare</small></span>
-          <span class="skill">Java <small>Autoescuelas, PromeHub, HotelApp</small></span>
-          <span class="skill">JavaScript <small>Boxeo, API REST</small></span>
-          <span class="skill">Python <small><span lang="es">Boxeo, katas</span><span lang="en">Boxeo, katas</span></small></span>
-          <span class="skill">SQL <small>TCare, Autoescuelas</small></span>
-          <span class="skill">HTML / CSS <small>Boxeo, Rutas &amp; Ruedas</small></span>
-        </div></div>
-        <div class="stack-row"><h3><span lang="es">Móvil, web y escritorio</span><span lang="en">Mobile, web and desktop</span></h3><div class="skills">
-          <span class="skill">React Native &amp; Expo <small>TCare</small></span><span class="skill"><span lang="es">PWA sin conexión</span><span lang="en">Offline PWA</span> <small>Boxeo</small></span><span class="skill">JavaFX &amp; FXML <small>HotelApp</small></span><span class="skill"><span lang="es">Android nativo en Java</span><span lang="en">Native Android in Java</span> <small>Mi Biblioteca, Noticias FP</small></span>
-        </div></div>
-        <div class="stack-row"><h3>Back-end</h3><div class="skills">
-          <span class="skill">Supabase <small>TCare</small></span><span class="skill">FastAPI <small>Boxeo</small></span><span class="skill">Node.js &amp; Express <small>API REST</small></span><span class="skill">REST APIs</span>
-        </div></div>
-        <div class="stack-row"><h3><span lang="es">Datos</span><span lang="en">Data</span></h3><div class="skills">
-          <span class="skill">PostgreSQL</span><span class="skill">MySQL</span><span class="skill">SQLite</span><span class="skill">MongoDB</span><span class="skill">JDBC</span><span class="skill">XML (DOM, JAXB, XSD)</span><span class="skill">JSON &amp; CSV</span>
-        </div></div>
-        <div class="stack-row"><h3><span lang="es">Pruebas y CI</span><span lang="en">Testing and CI</span></h3><div class="skills">
-          <span class="skill">pytest <small>Boxeo</small></span><span class="skill">node:test <small>Boxeo</small></span><span class="skill">GitHub Actions <small>TCare, Boxeo</small></span><span class="skill">Maven</span>
-        </div></div>
-        <div class="stack-row"><h3><span lang="es">Herramientas e IA</span><span lang="en">Tools and AI</span></h3><div class="skills">
-          <span class="skill">Git &amp; GitHub</span><span class="skill">VS Code</span><span class="skill"><span lang="es">Desarrollo asistido por IA</span><span lang="en">AI-assisted development</span> <small>Antigravity</small></span><span class="skill"><span lang="es">Modelos de IA en local</span><span lang="en">Local AI models</span> <small>Jarvis</small></span>
-        </div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contacto -->
-  <section class="contact on-dark" id="contacto">
-    <canvas id="contact-dither" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <h2><span lang="es">Hablemos<em>.</em></span><span lang="en">Let's talk<em>.</em></span></h2>
-      <p><span lang="es">Si buscas un desarrollador junior con ganas de aprender, escríbeme.</span><span lang="en">If you're looking for a junior developer who is eager to learn, get in touch.</span></p>
-      <div class="mail">
-        <code id="email">david1cecilia@gmail.com</code>
-        <button type="button" class="btn primary" id="copy-email">Copiar email</button>
-      </div>
-      <div class="contact-links">
-        <a class="btn ghost" href="mailto:david1cecilia@gmail.com"><span lang="es">Escribir email</span><span lang="en">Send email</span></a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener"><span lang="es">CV (PDF)</span><span lang="en">CV (PDF)</span></a>
-      </div>
-    </div>
-  </section>
+<section class="cta-band fire">
+  <canvas data-dither='{"palette":"fire","cell":9,"focusX":0,"focusY":0.4,"interactive":false}' aria-hidden="true"></canvas>
+  <div class="wrap reveal">
+    <p><span lang="es">¿Tienes un proyecto o una vacante?</span><span lang="en">Got a project or an opening?</span></p>
+    <a class="big-pill" href="contacto.html"><span class="dot" aria-hidden="true"></span><span lang="es">Hablemos</span><span lang="en">Let's talk</span></a>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
     <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
   </div>
 </footer>
-
-<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-  <div class="sheet-head">
-    <h3 id="sheet-title"></h3>
-    <button type="button" class="sheet-close" aria-label="Cerrar ficha">✕</button>
-  </div>
-  <div class="sheet-body" id="sheet-body"></div>
-</dialog>
 
 <script src="js/dither.js"></script>
 <script src="js/main.js"></script>
