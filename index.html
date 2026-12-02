@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>David Cecilia Iglesias</title>
+<title>David Cecilia Iglesias · Portfolio</title>
 <meta name="description" content="Portfolio de David Cecilia Iglesias, desarrollador de aplicaciones multiplataforma en formación: proyectos en TypeScript, React Native, Java y SQL, con foco en ciberseguridad e IA.">
+<meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="David Cecilia Iglesias · Portfolio">
 <meta property="og:description" content="Desarrollador de software junior: TypeScript, React Native, Java y SQL. Proyectos: TCare, PromeHub y Jarvis.">
@@ -14,618 +15,619 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://david1cecilia-alt.github.io/og.png">
+<link rel="alternate" hreflang="es" href="https://david1cecilia-alt.github.io/?lang=es">
+<link rel="alternate" hreflang="en" href="https://david1cecilia-alt.github.io/?lang=en">
+<script>
+/* Idioma antes de pintar para evitar parpadeo: ?lang= > elección guardada > idioma del navegador (español si es es-*, inglés en otro caso). */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: rejilla suiza de dos columnas — etiqueta de sección a la izquierda, contenido a la derecha; registro de commits como hilo conductor */
-:root {
-  --bg: #F5F6F4;
-  --surface: #FFFFFF;
-  --fg: #14171B;
-  --muted: #5A626C;
-  --line: #D9DDE0;
-  --accent: #D3241C;
-  --accent-ink: #FFFFFF;
-  --tag: #ECEEEC;
-  --ok: #1F7A4D;
-  --plan: #8A6A12;
-
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 5rem;
-  --maxw: 72rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #101316; --surface: #161A1F; --fg: #ECEEF0; --muted: #98A1AB; --line: #272D34;
-    --accent: #FF4B3E; --accent-ink: #12080A; --tag: #1E242A; --ok: #4CC08A; --plan: #E0B54A;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #101316; --surface: #161A1F; --fg: #ECEEF0; --muted: #98A1AB; --line: #272D34;
-  --accent: #FF4B3E; --accent-ink: #12080A; --tag: #1E242A; --ok: #4CC08A; --plan: #E0B54A;
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--f-body); font-size: 1rem; line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.wrap {
-  max-width: var(--maxw); margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
-.mono { font-family: var(--f-mono); font-size: .8125rem; }
-
-/* Header */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); }
-.mark { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: .5rem; }
-.mark i { width: .7rem; height: .7rem; background: var(--accent); display: inline-block; }
-.top nav { display: flex; gap: var(--s5); }
-.top nav a { text-decoration: none; font-size: .875rem; color: var(--muted); }
-.top nav a:hover { color: var(--fg); }
-@media (max-width: 620px) { .top nav { gap: var(--s4); } .top nav a.hide-sm { display: none; } }
-
-/* Hero */
-.hero .wrap { display: grid; grid-template-columns: 1fr; gap: var(--s6); padding-block: var(--s7) var(--s7); }
-@media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; padding-block: var(--s8) var(--s7); } }
-.eyebrow { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
-.eyebrow .dot::before { content: ""; display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: var(--ok); margin-right: .45rem; vertical-align: .08em; }
-h1 {
-  font-family: var(--f-display); font-weight: 850; font-stretch: 75%;
-  font-size: clamp(3rem, 11vw, 7.25rem); line-height: .86; letter-spacing: -.02em;
-  margin: var(--s4) 0 var(--s5); text-transform: uppercase;
-}
-h1 span { display: block; }
-h1 .last { color: var(--accent); }
-.lede { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); max-width: 34ch; margin: 0 0 var(--s5); text-wrap: pretty; }
-.cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.btn {
-  display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem;
-  font-weight: 600; font-size: .9375rem; text-decoration: none; border: 1.5px solid var(--fg);
-  transition: background .15s, color .15s, transform .15s;
-}
-.btn.primary { background: var(--fg); color: var(--bg); }
-.btn:hover { transform: translateY(-1px); }
-.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.ghost:hover { background: var(--fg); color: var(--bg); }
-
-/* Git log panel */
-.log { border: 1px solid var(--line); background: var(--surface); min-width: 0; }
-.log header { display: flex; justify-content: space-between; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid var(--line); }
-.log header b { font-family: var(--f-mono); font-weight: 500; font-size: .75rem; color: var(--muted); }
-.log ol { list-style: none; margin: 0; padding: .4rem 0; }
-.log li { display: grid; grid-template-columns: 1rem 5.6rem minmax(0, 1fr); gap: .5rem; padding: .35rem .9rem; font-family: var(--f-mono); font-size: .78rem; align-items: baseline; }
-.log li::before { content: ""; width: .5rem; height: .5rem; border: 1.5px solid var(--accent); border-radius: 50%; transform: translateY(.05rem); }
-.log li:first-child::before { background: var(--accent); }
-.log time { color: var(--muted); font-variant-numeric: tabular-nums; }
-.log span { overflow-wrap: anywhere; }
-.log span em { font-style: normal; color: var(--muted); }
-
-/* Sections */
-section.block { border-top: 1px solid var(--line); }
-section.block > .wrap { display: grid; grid-template-columns: 1fr; gap: var(--s5); padding-block: var(--s7); }
-@media (min-width: 900px) { section.block > .wrap { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--s6); padding-block: var(--s8); } }
-.label { display: flex; flex-direction: column; gap: .35rem; }
-.label h2 { font-family: var(--f-display); font-weight: 800; font-stretch: 100%; font-size: 1.5rem; line-height: 1.1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-.label p { margin: 0; color: var(--muted); font-size: .875rem; max-width: 26ch; }
-@media (min-width: 900px) { .label { position: sticky; top: 5rem; align-self: start; } }
-
-/* Filters */
-.filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: var(--s5); }
-.filters button {
-  font: 500 .8125rem var(--f-mono); padding: .35rem .7rem; border: 1px solid var(--line);
-  background: transparent; color: var(--muted); cursor: pointer;
-}
-.filters button:hover { color: var(--fg); border-color: var(--fg); }
-.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
-/* Projects */
-.projects { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--fg); }
-.proj { display: grid; grid-template-columns: 1fr; gap: var(--s3); padding-block: var(--s5); border-bottom: 1px solid var(--line); }
-@media (min-width: 760px) { .proj { grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--s6); } }
-.proj h3 { font-family: var(--f-display); font-weight: 750; font-stretch: 100%; font-size: 1.375rem; line-height: 1.2; margin: 0 0 .35rem; text-wrap: balance; }
-.proj h3 a { text-decoration: none; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s; }
-.proj h3 a:hover { background-size: 100% 2px; }
-.proj .what { margin: 0 0 var(--s3); max-width: 62ch; }
-.proj ul.points { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .9375rem; max-width: 62ch; }
-.proj ul.points li { margin-bottom: .2rem; }
-.meta { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
-.meta dl { margin: 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .25rem .6rem; font-size: .8125rem; }
-.meta dt { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .1rem; }
-.meta dd { margin: 0; }
-.tags { display: flex; flex-wrap: wrap; gap: .3rem; }
-.tag { font-family: var(--f-mono); font-size: .72rem; padding: .15rem .45rem; background: var(--tag); }
-.repo { font-family: var(--f-mono); font-size: .78rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
-.repo:hover { text-decoration: underline; }
-.gallery { margin-top: var(--s4); max-width: 62ch; }
-.gallery summary { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none; font: 500 .8125rem var(--f-mono); padding: .4rem .75rem; border: 1px solid var(--line); color: var(--fg); }
-.gallery summary::-webkit-details-marker { display: none; }
-.gallery summary::before { content: "+"; font-weight: 600; color: var(--accent); width: .8em; text-align: center; }
-.gallery[open] summary::before { content: "−"; }
-.gallery summary:hover { border-color: var(--fg); }
-.gallery summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.gallery .shots { margin-top: var(--s3); }
-.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: var(--s4); max-width: 62ch; }
-.shots a { display: block; line-height: 0; border: 1px solid var(--line); background: var(--surface); transition: border-color .15s; }
-.shots a:first-child { grid-column: 1 / -1; }
-.shots a:hover { border-color: var(--fg); }
-.shots img { width: 100%; height: auto; aspect-ratio: 880 / 597; object-fit: cover; object-position: left top; }
-.shots.phone { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 48ch; }
-.shots.phone a:first-child { grid-column: auto; }
-.shots.phone img { aspect-ratio: 240 / 534; }
-.shots-cap { margin: .4rem 0 0; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); }
-.proj.minor { padding-block: var(--s4); }
-.proj.minor h3 { font-size: 1.125rem; }
-.proj[hidden] { display: none !important; }
-.empty-filter { color: var(--muted); padding-block: var(--s5); margin: 0; }
-
-/* Workbench */
-.bench { display: grid; grid-template-columns: 1fr; gap: var(--s4); }
-@media (min-width: 760px) { .bench { grid-template-columns: 1fr 1fr; } }
-.wip { border: 1px solid var(--line); background: var(--surface); padding: var(--s5); display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
-.wip.featured { border-color: var(--fg); }
-@media (min-width: 760px) { .wip.featured { grid-column: 1 / -1; } }
-.wip h3 { font-family: var(--f-display); font-weight: 750; font-size: 1.25rem; margin: 0; }
-.wip p { margin: 0; max-width: 64ch; }
-.status { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; display: inline-flex; align-items: center; gap: .4rem; }
-.status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
-.status.doing { color: var(--ok); }
-.status.plan { color: var(--plan); }
-.queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.queue li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); padding: .7rem 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
-.queue li:last-child { border-bottom: 0; }
-.queue small { color: var(--muted); display: block; font-size: .8125rem; }
-
-/* Timeline */
-.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--fg); }
-.timeline li { position: relative; padding: 0 0 var(--s5) var(--s5); display: grid; grid-template-columns: 1fr; gap: .1rem; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; background: var(--bg); border: 2px solid var(--fg); border-radius: 50%; }
-.timeline li.work::before { background: var(--accent); border-color: var(--accent); }
-.timeline .when { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.timeline h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.125rem; margin: 0; line-height: 1.3; }
-.timeline .where { color: var(--muted); font-size: .9375rem; }
-.timeline p { margin: .25rem 0 0; max-width: 62ch; font-size: .9375rem; }
-.legend { display: flex; gap: var(--s4); margin-bottom: var(--s5); font-size: .8125rem; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; vertical-align: -.05em; border: 2px solid var(--fg); }
-.legend .lw::before { background: var(--accent); border-color: var(--accent); }
-
-/* Stack */
-.stack { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--fg); }
-.stack-row { display: grid; grid-template-columns: 1fr; gap: .4rem; padding-block: var(--s4); border-bottom: 1px solid var(--line); }
-@media (min-width: 640px) { .stack-row { grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s5); } }
-.stack-row h3 { margin: 0; font-family: var(--f-mono); font-weight: 500; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .15rem; }
-.skills { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
-.skill { font-weight: 600; font-size: .9375rem; }
-.skill small { font-weight: 400; color: var(--muted); font-size: .78rem; }
-.skill + .skill::before { content: "/"; color: var(--line); margin-right: .5rem; font-weight: 400; }
-
-/* About */
-.about { display: grid; grid-template-columns: 1fr; gap: var(--s5); }
-@media (min-width: 760px) { .about { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s6); } }
-.about p { margin: 0 0 var(--s4); max-width: 62ch; }
-.facts { margin: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem .8rem; font-size: .9375rem; align-content: start; }
-.facts dt { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .2rem; }
-.facts dd { margin: 0; }
-
-/* Contact */
-.contact { background: var(--fg); color: var(--bg); }
-.contact .wrap { padding-block: var(--s8); display: grid; gap: var(--s5); }
-.contact h2 { font-family: var(--f-display); font-weight: 850; font-stretch: 75%; text-transform: uppercase; font-size: clamp(2.25rem, 7vw, 4.5rem); line-height: .9; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-.contact p { margin: 0; max-width: 52ch; opacity: .8; }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-.mail code { font-family: var(--f-mono); font-size: clamp(1rem, 2.6vw, 1.375rem); user-select: all; overflow-wrap: anywhere; }
-.mail button {
-  font: 600 .8125rem var(--f-body); padding: .5rem .85rem; cursor: pointer;
-  background: var(--accent); color: var(--accent-ink); border: 0;
-}
-.links { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s5); }
-.links a { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: .1rem; }
-.links a:hover { color: var(--accent); }
-footer .wrap { padding-block: var(--s5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); color: var(--muted); font-size: .8125rem; }
-</style>
-<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-
+<a class="skip" href="#sobre-mi"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#inicio" aria-label="Inicio"><i aria-hidden="true"></i>D. Cecilia</a>
-    <nav aria-label="Secciones">
-      <a href="#sobre-mi" class="hide-sm">Sobre mí</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#ahora" class="hide-sm">Ahora</a>
-      <a href="#trayectoria">Trayectoria</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+    <a class="mark" href="#inicio" aria-label="Inicio" data-en-label="Home"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Secciones" data-en-label="Sections">
+        <a href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="#ahora"><span lang="es">Ahora</span><span lang="en">Now</span></a>
+        <a href="#trayectoria"><span lang="es">Trayectoria</span><span lang="en">Experience</span></a>
+        <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="hero">
+  <section class="hero on-dark">
+    <canvas id="hero-dither" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <div class="eyebrow"><span class="dot">Madrid</span><span>2º de DAM</span><span>TypeScript · Java · SQL</span></div>
+        <div class="eyebrow">
+          <span class="dot">Madrid</span>
+          <span><span lang="es">2º de DAM</span><span lang="en">Cross-platform dev student</span></span>
+          <span>TypeScript · Java · SQL</span>
+        </div>
         <h1><span>David</span><span>Cecilia</span><span class="last">Iglesias</span></h1>
-        <p class="lede">Desarrollador de aplicaciones multiplataforma en formación. Construyo aplicaciones con bases de datos, APIs e integración de IA.</p>
+        <p class="typed" aria-hidden="true"><span class="prompt">&gt;</span><span id="typed-text">construyo apps con bases de datos, APIs e IA</span><span class="caret"></span></p>
+        <p class="lede">
+          <span lang="es">Desarrollador de aplicaciones multiplataforma en formación. Construyo aplicaciones con bases de datos, APIs e integración de IA.</span>
+          <span lang="en">Cross-platform application developer in training. I build applications with databases, APIs and AI integration.</span>
+        </p>
         <div class="cta">
-          <a class="btn primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn primary" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
           <a class="btn ghost" href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <aside class="log" aria-label="Actividad reciente en GitHub">
-        <header><b>git log --oneline</b><b>david1cecilia-alt</b></header>
-        <ol>
-          <li><time datetime="2026-11-16">2026-11-16</time><span>NoticiasFP <em>· Android + Material</em></span></li>
-          <li><time datetime="2026-11-10">2026-11-10</time><span>MiBiblioteca <em>· Android + Room</em></span></li>
-          <li><time datetime="2026-10-30">2026-10-30</time><span>HotelApp · Parte 2 · Filtros <em>· JavaFX + XML</em></span></li>
-          <li><time datetime="2026-10-26">2026-10-26</time><span>boxeo-app <em>· PWA + Python</em></span></li>
-          <li><time datetime="2026-10-26">2026-10-26</time><span>HotelApp <em>· JavaFX + XML</em></span></li>
-          <li><time datetime="2026-10-18">2026-10-18</time><span>PromeHub-DataExchange <em>· CSV ↔ XML</em></span></li>
-          <li><time datetime="2026-06-29">2026-06-29</time><span>API REST de películas <em>· Node + MongoDB</em></span></li>
-        </ol>
-      </aside>
+
+      <div class="float-stage" aria-hidden="true">
+        <figure class="fcard f1" data-depth="1.2">
+          <img src="img/hotelapp2/vista-inicial-thumb.webp" width="440" height="315" alt="">
+          <figcaption><span>HotelApp</span><b>JavaFX</b></figcaption>
+        </figure>
+        <figure class="fcard f2" data-depth="2">
+          <img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="">
+          <figcaption><span>Mi Biblioteca</span><b>Android</b></figcaption>
+        </figure>
+        <figure class="fcard f3" data-depth="1.6">
+          <div class="term"><span class="dim">$ pytest &amp;&amp; node --test</span><span class="big">183</span><span class="ok">✓ tests passed</span></div>
+          <figcaption><span>Boxeo</span><b>PWA · Python</b></figcaption>
+        </figure>
+        <figure class="fcard f4" data-depth="0.8">
+          <div class="term"><span class="ok">● building</span><br><span class="big">TCare</span><span class="dim">React Native · Supabase</span></div>
+          <figcaption><span>TFG</span><b>2026–27</b></figcaption>
+        </figure>
+      </div>
     </div>
+    <a class="scroll-cue" href="#sobre-mi"><span lang="es">Scroll</span><span lang="en">Scroll</span></a>
   </section>
 
+  <aside class="activity" aria-label="Actividad reciente en GitHub" data-en-label="Recent GitHub activity">
+    <div class="wrap">
+      <b>git log --oneline</b>
+      <ol>
+        <li><time datetime="2026-11-16">2026-11-16</time><span>NoticiasFP <em>· Android + Material</em></span></li>
+        <li><time datetime="2026-11-10">2026-11-10</time><span>MiBiblioteca <em>· Android + Room</em></span></li>
+        <li><time datetime="2026-10-30">2026-10-30</time><span>HotelApp · <span lang="es">Parte 2 · Filtros</span><span lang="en">Part 2 · Filters</span> <em>· JavaFX + XML</em></span></li>
+        <li><time datetime="2026-10-26">2026-10-26</time><span>boxeo-app <em>· PWA + Python</em></span></li>
+        <li><time datetime="2026-10-26">2026-10-26</time><span>HotelApp <em>· JavaFX + XML</em></span></li>
+        <li><time datetime="2026-10-18">2026-10-18</time><span>PromeHub-DataExchange <em>· CSV ↔ XML</em></span></li>
+        <li><time datetime="2026-06-29">2026-06-29</time><span><span lang="es">API REST de películas</span><span lang="en">Movies REST API</span> <em>· Node + MongoDB</em></span></li>
+      </ol>
+    </div>
+  </aside>
+
+  <!-- 01 · Sobre mí -->
   <section class="block" id="sobre-mi">
     <div class="wrap">
-      <div class="label">
-        <h2>Sobre mí</h2>
+      <div class="label reveal">
+        <span class="num">01</span>
+        <h2><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
       </div>
-      <div class="about">
+      <div class="about reveal">
         <div>
-          <p>Estudio Desarrollo de Aplicaciones Multiplataforma y, en paralelo, un programa de dos años en Ciberseguridad. Me interesa sobre todo cómo se mueven y se protegen los datos: bases de datos, APIs, automatización con IA y seguridad.</p>
-          <p>Aprendo construyendo. Los proyectos de clase los termino y los publico, y en paralelo desarrollo los míos propios, como un asistente personal con IA que funciona en local.</p>
-          <p>Fuera del código he trabajado como socorrista desde 2023 y he hecho voluntariado en Bélgica e Irlanda, donde me acostumbré a trabajar en inglés con gente de muchos países.</p>
+          <p class="big" lang="es">Estudio Desarrollo de Aplicaciones Multiplataforma y, en paralelo, un programa de dos años en Ciberseguridad. Me interesa sobre todo <em>cómo se mueven y se protegen los datos</em>: bases de datos, APIs, automatización con IA y seguridad.</p>
+          <p class="big" lang="en">I'm studying Cross-Platform Application Development and, in parallel, a two-year Cybersecurity programme. What interests me most is <em>how data moves and how it is protected</em>: databases, APIs, AI automation and security.</p>
+          <p lang="es">Aprendo construyendo. Los proyectos de clase los termino y los publico, y en paralelo desarrollo los míos propios, como un asistente personal con IA que funciona en local.</p>
+          <p lang="en">I learn by building. I finish and publish my coursework projects, and alongside them I develop my own, such as a personal AI assistant that runs locally.</p>
+          <p lang="es">Fuera del código he trabajado como socorrista desde 2023 y he hecho voluntariado en Bélgica e Irlanda, donde me acostumbré a trabajar en inglés con gente de muchos países.</p>
+          <p lang="en">Outside of code, I've worked as a lifeguard since 2023 and volunteered in Belgium and Ireland, where I got used to working in English with people from many countries.</p>
         </div>
         <dl class="facts">
-          <dt>Base</dt><dd>Madrid, España</dd>
-          <dt>Idiomas</dt><dd>Español nativo<br>Inglés nivel alto</dd>
-          <dt>Busco</dt><dd>Desarrollo de software, IA y ciberseguridad</dd>
-          <dt>Extra</dt><dd>Carnet de conducir y disponibilidad para viajar</dd>
-          <dt>Fuera</dt><dd>Viajar, deporte y cocina</dd>
+          <dt><span lang="es">Base</span><span lang="en">Based in</span></dt><dd><span lang="es">Madrid, España</span><span lang="en">Madrid, Spain</span></dd>
+          <dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español nativo<br>Inglés nivel alto</span><span lang="en">Spanish (native)<br>English (advanced)</span></dd>
+          <dt><span lang="es">Busco</span><span lang="en">Looking for</span></dt><dd><span lang="es">Desarrollo de software, IA y ciberseguridad</span><span lang="en">Software development, AI and cybersecurity</span></dd>
+          <dt>Extra</dt><dd><span lang="es">Carnet de conducir y disponibilidad para viajar</span><span lang="en">Driving licence and willing to travel</span></dd>
+          <dt><span lang="es">Fuera</span><span lang="en">Off-screen</span></dt><dd><span lang="es">Viajar, deporte y cocina</span><span lang="en">Travel, sport and cooking</span></dd>
         </dl>
       </div>
     </div>
   </section>
 
-  <section class="block" id="proyectos">
+  <!-- 02 · Proyectos -->
+  <section class="block wide" id="proyectos">
     <div class="wrap">
-      <div class="label">
-        <h2>Proyectos</h2>
-        <p>Código público en GitHub, de más a menos completo.</p>
-      </div>
-      <div>
-        <div class="filters" role="group" aria-label="Filtrar por tecnología">
-          <button type="button" id="f-all" data-f="all" aria-pressed="true">Todos</button>
-          <button type="button" id="f-java" data-f="java" aria-pressed="false">Java</button>
-          <button type="button" id="f-js" data-f="js" aria-pressed="false">JavaScript</button>
-          <button type="button" id="f-py" data-f="py" aria-pressed="false">Python</button>
-          <button type="button" id="f-db" data-f="db" aria-pressed="false">Bases de datos</button>
+      <div class="label reveal">
+        <div>
+          <span class="num">02</span>
+          <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+          <p><span lang="es">Código público en GitHub, de más a menos completo. Pulsa una tarjeta para ver la ficha.</span><span lang="en">Public code on GitHub, from most to least complete. Click a card to see the details.</span></p>
         </div>
+        <div class="filters" role="group" aria-label="Filtrar por tecnología" data-en-label="Filter by technology">
+          <button type="button" data-f="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button>
+          <button type="button" data-f="java" aria-pressed="false">Java</button>
+          <button type="button" data-f="js" aria-pressed="false">JavaScript</button>
+          <button type="button" data-f="py" aria-pressed="false">Python</button>
+          <button type="button" data-f="db" aria-pressed="false"><span lang="es">Bases de datos</span><span lang="en">Databases</span></button>
+        </div>
+      </div>
 
-        <div class="projects" id="project-list">
-          <article class="proj" data-tags="js py db">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/boxeo-app" target="_blank" rel="noopener">Boxeo · entrenador por voz</a></h3>
-              <p class="what">Temporizador de asaltos que dicta combinaciones de boxeo en voz alta para entrenar en el saco o la sombra sin mirar la pantalla. Es una PWA instalable que funciona en el móvil sin conexión.</p>
-              <ul class="points">
+      <div>
+        <div class="cards" id="project-list">
+
+          <!-- Boxeo -->
+          <article class="card feature reveal" data-tags="js py db">
+            <div class="cover gen" aria-hidden="true">
+              <span class="cmd">pytest &amp;&amp; node --test</span>
+              <span class="title">Boxeo · voice coach</span>
+              <span class="out">✓ 183 tests passed · PWA offline</span>
+            </div>
+            <div class="card-body">
+              <h3><span lang="es">Boxeo · entrenador por voz</span><span lang="en">Boxing · voice coach</span></h3>
+              <p class="what" lang="es">Temporizador de asaltos que dicta combinaciones de boxeo en voz alta para entrenar en el saco o la sombra sin mirar la pantalla. Es una PWA instalable que funciona en el móvil sin conexión.</p>
+              <p class="what" lang="en">A round timer that calls out boxing combinations aloud, so you can train on the bag or shadowbox without looking at the screen. It's an installable PWA that works offline on your phone.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PWA</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Proyecto personal</span><span lang="en">Personal project</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/boxeo-app"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">Temporizador de asaltos que dicta combinaciones de boxeo en voz alta para entrenar en el saco o la sombra sin mirar la pantalla. Es una PWA instalable que funciona en el móvil sin conexión.</p>
+              <p class="what" lang="en">A round timer that calls out boxing combinations aloud, so you can train on the bag or shadowbox without looking at the screen. It's an installable PWA that works offline on your phone.</p>
+              <ul class="points" lang="es">
                 <li>Motor de reglas en Python como referencia y un port en JavaScript para que el móvil no necesite servidor; los dos leen los mismos datos JSON.</li>
                 <li>183 tests con pytest y node:test, incluidos los que comprueban que los dos motores se comportan igual. En CI solo se despliega si pasan.</li>
                 <li>Historial con gráficos SVG hechos a mano, valoración tras cada sesión y copia de seguridad en JSON. Servidor opcional con FastAPI y SQLite.</li>
                 <li>Pensada para usar con guantes: botones grandes, un color por fase y contraste AA.</li>
               </ul>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>A rules engine in Python as the reference and a JavaScript port so the phone needs no server; both read the same JSON data.</li>
+                <li>183 tests with pytest and node:test, including tests that check both engines behave the same. CI only deploys when they pass.</li>
+                <li>History with hand-made SVG charts, a rating after each session and JSON backup. Optional server with FastAPI and SQLite.</li>
+                <li>Designed to be used with gloves on: large buttons, one colour per phase and AA contrast.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PWA</span></div></dd>
-                <dt>Tests</dt><dd>183, en CI con GitHub Actions</dd>
-                <dt>Contexto</dt><dd>Proyecto personal</dd>
+                <dt>Tests</dt><dd><span lang="es">183, en CI con GitHub Actions</span><span lang="en">183, in CI with GitHub Actions</span></dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Proyecto personal</span><span lang="en">Personal project</span></dd>
               </dl>
-              <a class="repo" href="https://david1cecilia-alt.github.io/boxeo-app/" target="_blank" rel="noopener">↗ Probar la app</a>
-              <a class="repo" href="https://github.com/david1cecilia-alt/boxeo-app" target="_blank" rel="noopener">↗ boxeo-app</a>
+              <div class="sheet-links">
+                <a href="https://david1cecilia-alt.github.io/boxeo-app/" target="_blank" rel="noopener">↗ <span lang="es">Probar la app</span><span lang="en">Try the app</span></a>
+                <a href="https://github.com/david1cecilia-alt/boxeo-app" target="_blank" rel="noopener">↗ boxeo-app</a>
+              </div>
             </div>
           </article>
 
-          <article class="proj" data-tags="java db">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS" target="_blank" rel="noopener">Autoescuelas Rápido</a></h3>
-              <p class="what">Aplicación de gestión para una autoescuela con acceso por roles. Alumno, profesor y administrador entran con su propia autenticación y cada uno ve solo los datos que le corresponden.</p>
-              <ul class="points">
+          <!-- Autoescuelas -->
+          <article class="card reveal" data-tags="java db">
+            <div class="cover gen" aria-hidden="true">
+              <span class="cmd">mysql -u admin -p</span>
+              <span class="title">Autoescuelas Rápido</span>
+              <span class="out">3 roles · JDBC · DAO/VO · XSD</span>
+            </div>
+            <div class="card-body">
+              <h3><span lang="es">Autoescuelas Rápido</span><span lang="en">Autoescuelas Rápido · driving school</span></h3>
+              <p class="what" lang="es">Aplicación de gestión para una autoescuela con acceso por roles. Alumno, profesor y administrador entran con su propia autenticación y cada uno ve solo los datos que le corresponden.</p>
+              <p class="what" lang="en">A management application for a driving school with role-based access. Students, instructors and administrators log in with their own credentials and each one only sees the data that belongs to them.</p>
+              <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">XML/XSD</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Intermodular · DAM 1º</span><span lang="en">Capstone · year 1</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">Aplicación de gestión para una autoescuela con acceso por roles. Alumno, profesor y administrador entran con su propia autenticación y cada uno ve solo los datos que le corresponden.</p>
+              <p class="what" lang="en">A management application for a driving school with role-based access. Students, instructors and administrators log in with their own credentials and each one only sees the data that belongs to them.</p>
+              <ul class="points" lang="es">
                 <li>Java con conexión a MySQL mediante JDBC, organizado en capas DAO y VO.</li>
                 <li>Menús jerárquicos según el rol: consultas, altas y bajas con control de acceso.</li>
                 <li>Exportación de datos a XML con esquema XSD propio, validado con JavaScript.</li>
               </ul>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>Java connected to MySQL through JDBC, organised in DAO and VO layers.</li>
+                <li>Role-based hierarchical menus: queries, inserts and deletions with access control.</li>
+                <li>Data export to XML with a custom XSD schema, validated with JavaScript.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">XML/XSD</span></div></dd>
-                <dt>Equipo</dt><dd>3 personas</dd>
-                <dt>Contexto</dt><dd>Proyecto intermodular, DAM 1º</dd>
+                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas</span><span lang="en">3 people</span></dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Proyecto intermodular, DAM 1º</span><span lang="en">Cross-module capstone project, year 1</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS" target="_blank" rel="noopener">↗ Proyecto_Intermodular_DSS</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/Proyecto_Intermodular_DSS" target="_blank" rel="noopener">↗ Proyecto_Intermodular_DSS</a></div>
             </div>
           </article>
 
-          <article class="proj" data-tags="java">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/PromeHub-DataExchange" target="_blank" rel="noopener">PromeHub DataExchange</a></h3>
-              <p class="what">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para intercambiar datos entre sistemas que usan formatos distintos.</p>
-              <ul class="points">
+          <!-- PromeHub -->
+          <article class="card reveal" data-tags="java">
+            <div class="cover gen" aria-hidden="true">
+              <span class="cmd">mvn test</span>
+              <span class="title">PromeHub DataExchange</span>
+              <span class="out">✓ 38 test cases · CSV ↔ XML</span>
+            </div>
+            <div class="card-body">
+              <h3>PromeHub DataExchange</h3>
+              <p class="what" lang="es">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para intercambiar datos entre sistemas que usan formatos distintos.</p>
+              <p class="what" lang="en">A tool that converts a video game catalogue between CSV and XML in both directions, so systems that use different formats can exchange data.</p>
+              <div class="tags"><span class="tag">Java</span><span class="tag">JAXB</span><span class="tag">Maven</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Team leader · DAM 2º</span><span lang="en">Team lead · year 2</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/PromeHub-DataExchange"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">Herramienta que convierte un catálogo de videojuegos entre CSV y XML en ambos sentidos, para intercambiar datos entre sistemas que usan formatos distintos.</p>
+              <p class="what" lang="en">A tool that converts a video game catalogue between CSV and XML in both directions, so systems that use different formats can exchange data.</p>
+              <ul class="points" lang="es">
                 <li>Coordiné el equipo como team leader.</li>
                 <li>Serialización y deserialización XML con JAXB, proyecto gestionado con Maven.</li>
                 <li>38 casos de prueba documentados y superados, con registro de errores corregidos.</li>
               </ul>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>I coordinated the team as team lead.</li>
+                <li>XML serialisation and deserialisation with JAXB, project managed with Maven.</li>
+                <li>38 documented and passing test cases, with a log of fixed bugs.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">JAXB</span><span class="tag">Maven</span></div></dd>
-                <dt>Equipo</dt><dd>4 personas (team leader)</dd>
-                <dt>Contexto</dt><dd>DAM 2º</dd>
+                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">4 personas (team leader)</span><span lang="en">4 people (team lead)</span></dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">DAM 2º</span><span lang="en">Year 2</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/PromeHub-DataExchange" target="_blank" rel="noopener">↗ PromeHub-DataExchange</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/PromeHub-DataExchange" target="_blank" rel="noopener">↗ PromeHub-DataExchange</a></div>
             </div>
           </article>
 
-          <article class="proj" data-tags="java">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/hotel-reservas-javafx" target="_blank" rel="noopener">HotelApp · Reservas</a></h3>
-              <p class="what">Aplicación de escritorio que carga las habitaciones y reservas de un hotel desde un fichero XML y las muestra en tablas. Al buscar una habitación por número indica su estado (disponible, ocupada o en mantenimiento) y filtra sus reservas.</p>
-              <ul class="points">
+          <!-- HotelApp -->
+          <article class="card reveal" data-tags="java">
+            <div class="cover"><img src="img/hotelapp/disponible-thumb.webp" width="440" height="299" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3><span lang="es">HotelApp · Reservas</span><span lang="en">HotelApp · Bookings</span></h3>
+              <p class="what" lang="es">Aplicación de escritorio que carga las habitaciones y reservas de un hotel desde un fichero XML y las muestra en tablas. Al buscar una habitación por número indica su estado (disponible, ocupada o en mantenimiento) y filtra sus reservas.</p>
+              <p class="what" lang="en">A desktop application that loads a hotel's rooms and bookings from an XML file and shows them in tables. When you search for a room by number, it shows its status (available, occupied or under maintenance) and filters its bookings.</p>
+              <div class="tags"><span class="tag">Java 21</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Desarrollo de Interfaces</span><span lang="en">UI Development</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/hotel-reservas-javafx"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">Aplicación de escritorio que carga las habitaciones y reservas de un hotel desde un fichero XML y las muestra en tablas. Al buscar una habitación por número indica su estado (disponible, ocupada o en mantenimiento) y filtra sus reservas.</p>
+              <p class="what" lang="en">A desktop application that loads a hotel's rooms and bookings from an XML file and shows them in tables. When you search for a room by number, it shows its status (available, occupied or under maintenance) and filters its bookings.</p>
+              <div class="shots">
+                <a href="img/hotelapp/disponible.webp" target="_blank" rel="noopener"><img src="img/hotelapp/disponible-thumb.webp" width="440" height="299" alt="HotelApp buscando la habitación 112: aparece como disponible y se filtra su reserva" data-en-alt="HotelApp searching for room 112: it shows as available and its booking is filtered" loading="lazy"></a>
+                <a href="img/hotelapp/ocupada.webp" target="_blank" rel="noopener"><img src="img/hotelapp/ocupada-thumb.webp" width="440" height="299" alt="Búsqueda de una habitación ocupada" data-en-alt="Searching for an occupied room" loading="lazy"></a>
+                <a href="img/hotelapp/no-existe.webp" target="_blank" rel="noopener"><img src="img/hotelapp/no-existe-thumb.webp" width="440" height="299" alt="Aviso al buscar una habitación que no existe" data-en-alt="Warning when searching for a room that does not exist" loading="lazy"></a>
+                <a href="img/hotelapp/mantenimiento.webp" target="_blank" rel="noopener"><img src="img/hotelapp/mantenimiento-thumb.webp" width="440" height="299" alt="Habitación en mantenimiento" data-en-alt="Room under maintenance" loading="lazy"></a>
+              </div>
+              <p class="shots-cap"><span lang="es">Habitación disponible, ocupada, inexistente y en mantenimiento. Pulsa una para verla a tamaño completo.</span><span lang="en">Available, occupied, non-existent and under-maintenance room. Click one to see it full size.</span></p>
+              <ul class="points" lang="es">
                 <li>Interfaz en JavaFX con FXML y la lógica en un controlador separado.</li>
                 <li>Lectura del XML con DOM, compatible con el formato antiguo y el actual de los datos.</li>
                 <li>Avisos para números no válidos y habitaciones inexistentes.</li>
               </ul>
-              <details class="gallery">
-              <summary>Ver capturas (4)</summary>
-              <div class="shots" aria-label="Capturas de HotelApp">
-                <a href="img/hotelapp/disponible.webp" target="_blank" rel="noopener"><img src="img/hotelapp/disponible-thumb.webp" width="440" height="299" alt="HotelApp buscando la habitación 112: aparece como disponible y se filtra su reserva" loading="lazy"></a>
-                <a href="img/hotelapp/ocupada.webp" target="_blank" rel="noopener"><img src="img/hotelapp/ocupada-thumb.webp" width="440" height="299" alt="Búsqueda de una habitación ocupada" loading="lazy"></a>
-                <a href="img/hotelapp/no-existe.webp" target="_blank" rel="noopener"><img src="img/hotelapp/no-existe-thumb.webp" width="440" height="299" alt="Aviso al buscar una habitación que no existe" loading="lazy"></a>
-                <a href="img/hotelapp/mantenimiento.webp" target="_blank" rel="noopener"><img src="img/hotelapp/mantenimiento-thumb.webp" width="440" height="299" alt="Habitación en mantenimiento" loading="lazy"></a>
-              </div>
-              <p class="shots-cap">Habitación disponible, ocupada, inexistente y en mantenimiento. Pulsa una para verla a tamaño completo.</p>
-              </details>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>JavaFX interface with FXML and the logic in a separate controller.</li>
+                <li>XML parsed with DOM, compatible with both the old and the current data format.</li>
+                <li>Warnings for invalid numbers and rooms that don't exist.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Java 21</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div></dd>
-                <dt>Contexto</dt><dd>Desarrollo de Interfaces, DAM 2º</dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Desarrollo de Interfaces, DAM 2º</span><span lang="en">User Interface Development, year 2</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/hotel-reservas-javafx" target="_blank" rel="noopener">↗ hotel-reservas-javafx</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/hotel-reservas-javafx" target="_blank" rel="noopener">↗ hotel-reservas-javafx</a></div>
             </div>
           </article>
 
-          <article class="proj" data-tags="java">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/hotel-reservas-javafx-parte-2" target="_blank" rel="noopener">HotelApp · Parte 2 · Filtros</a></h3>
-              <p class="what">Segunda parte de HotelApp: la tabla de habitaciones se filtra al instante por estado, capacidad mínima y accesibilidad, con un contador de resultados. Mantiene la búsqueda por número de habitación.</p>
-              <ul class="points">
+          <!-- HotelApp 2 -->
+          <article class="card reveal" data-tags="java">
+            <div class="cover"><img src="img/hotelapp2/filtro-accesibles-y-busqueda.webp" width="792" height="576" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3><span lang="es">HotelApp · Parte 2 · Filtros</span><span lang="en">HotelApp · Part 2 · Filters</span></h3>
+              <p class="what" lang="es">Segunda parte de HotelApp: la tabla de habitaciones se filtra al instante por estado, capacidad mínima y accesibilidad, con un contador de resultados. Mantiene la búsqueda por número de habitación.</p>
+              <p class="what" lang="en">The second part of HotelApp: the rooms table filters instantly by status, minimum capacity and accessibility, with a results counter. Searching by room number still works.</p>
+              <div class="tags"><span class="tag">Java 17</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Desarrollo de Interfaces</span><span lang="en">UI Development</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/hotel-reservas-javafx-parte-2"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">Segunda parte de HotelApp: la tabla de habitaciones se filtra al instante por estado, capacidad mínima y accesibilidad, con un contador de resultados. Mantiene la búsqueda por número de habitación.</p>
+              <p class="what" lang="en">The second part of HotelApp: the rooms table filters instantly by status, minimum capacity and accessibility, with a results counter. Searching by room number still works.</p>
+              <div class="shots">
+                <a href="img/hotelapp2/filtro-accesibles-y-busqueda.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/filtro-accesibles-y-busqueda.webp" width="792" height="576" alt="HotelApp con el filtro Solo accesibles activo (10 de 30 habitaciones) y la habitación 120 encontrada como disponible" data-en-alt="HotelApp with the Accessible only filter on (10 of 30 rooms) and room 120 found as available" loading="lazy"></a>
+                <a href="img/hotelapp2/vista-inicial.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/vista-inicial-thumb.webp" width="440" height="315" alt="Vista inicial con las 30 habitaciones y los filtros sin aplicar" data-en-alt="Initial view with all 30 rooms and no filters applied" loading="lazy"></a>
+                <a href="img/hotelapp2/filtros-estado-capacidad.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/filtros-estado-capacidad-thumb.webp" width="440" height="319" alt="Filtros por estado disponible y capacidad mínima 2: 14 de 30 habitaciones" data-en-alt="Filters for available status and minimum capacity 2: 14 of 30 rooms" loading="lazy"></a>
+                <a href="img/hotelapp2/busqueda-con-filtros.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/busqueda-con-filtros-thumb.webp" width="440" height="307" alt="Búsqueda de la habitación 120 con filtros activos" data-en-alt="Searching for room 120 with filters on" loading="lazy"></a>
+              </div>
+              <p class="shots-cap"><span lang="es">Filtro por accesibilidad con búsqueda, vista inicial, estado y capacidad, y búsqueda con filtros. Pulsa una para verla a tamaño completo.</span><span lang="en">Accessibility filter with search, initial view, status and capacity, and search with filters. Click one to see it full size.</span></p>
+              <ul class="points" lang="es">
                 <li>ComboBox, Spinner y CheckBox conectados con listeners de propiedades, sin botón de aplicar.</li>
                 <li>FilteredList con un único Predicate que combina los tres filtros sin tocar la lista original.</li>
                 <li>La búsqueda se hace sobre las 30 habitaciones y, si la encontrada estaba oculta por los filtros, los limpia sola.</li>
               </ul>
-              <details class="gallery">
-              <summary>Ver capturas (4)</summary>
-              <div class="shots" aria-label="Capturas de HotelApp · Parte 2 · Filtros">
-                <a href="img/hotelapp2/filtro-accesibles-y-busqueda.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/filtro-accesibles-y-busqueda.webp" width="792" height="576" alt="HotelApp con el filtro Solo accesibles activo (10 de 30 habitaciones) y la habitación 120 encontrada como disponible" loading="lazy"></a>
-                <a href="img/hotelapp2/vista-inicial.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/vista-inicial-thumb.webp" width="440" height="315" alt="Vista inicial con las 30 habitaciones y los filtros sin aplicar" loading="lazy"></a>
-                <a href="img/hotelapp2/filtros-estado-capacidad.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/filtros-estado-capacidad-thumb.webp" width="440" height="319" alt="Filtros por estado disponible y capacidad mínima 2: 14 de 30 habitaciones" loading="lazy"></a>
-                <a href="img/hotelapp2/busqueda-con-filtros.webp" target="_blank" rel="noopener"><img src="img/hotelapp2/busqueda-con-filtros-thumb.webp" width="440" height="307" alt="Búsqueda de la habitación 120 con filtros activos" loading="lazy"></a>
-              </div>
-              <p class="shots-cap">Filtro por accesibilidad con búsqueda, vista inicial, estado y capacidad, y búsqueda con filtros. Pulsa una para verla a tamaño completo.</p>
-              </details>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>ComboBox, Spinner and CheckBox wired with property listeners, with no apply button.</li>
+                <li>A FilteredList with a single Predicate that combines the three filters without touching the original list.</li>
+                <li>Search runs over all 30 rooms and, if the room found was hidden by the filters, it clears them automatically.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Java 17</span><span class="tag">JavaFX</span><span class="tag">FXML</span><span class="tag">Maven</span><span class="tag">XML</span></div></dd>
-                <dt>Contexto</dt><dd>Desarrollo de Interfaces, DAM 2º</dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Desarrollo de Interfaces, DAM 2º</span><span lang="en">User Interface Development, year 2</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/hotel-reservas-javafx-parte-2" target="_blank" rel="noopener">↗ hotel-reservas-javafx-parte-2</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/hotel-reservas-javafx-parte-2" target="_blank" rel="noopener">↗ hotel-reservas-javafx-parte-2</a></div>
             </div>
           </article>
 
-          <article class="proj" data-tags="java db">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity" target="_blank" rel="noopener">Mi Biblioteca</a></h3>
-              <p class="what">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos por título y borrarlos con opción de deshacer. Los datos se guardan en el móvil y siguen ahí al cerrar la app.</p>
-              <ul class="points">
+          <!-- Mi Biblioteca -->
+          <article class="card reveal" data-tags="java db">
+            <div class="cover phones">
+              <img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="" loading="lazy">
+              <img src="img/mibiblioteca/busqueda-thumb.webp" width="240" height="534" alt="" loading="lazy">
+              <img src="img/mibiblioteca/deshacer-thumb.webp" width="240" height="534" alt="" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3><span lang="es">Mi Biblioteca</span><span lang="en">My Library</span></h3>
+              <p class="what" lang="es">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos por título y borrarlos con opción de deshacer. Los datos se guardan en el móvil y siguen ahí al cerrar la app.</p>
+              <p class="what" lang="en">An Android app to keep a personal library: add books, mark them as read, search them by title and delete them with an undo option. Data is stored on the phone and stays there after closing the app.</p>
+              <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Room</span><span class="tag">SQLite</span><span class="tag">Material 3</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Equipo de 3 · DAM 2º</span><span lang="en">Team of 3 · year 2</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">App Android para llevar una biblioteca personal: añadir libros, marcarlos como leídos, buscarlos por título y borrarlos con opción de deshacer. Los datos se guardan en el móvil y siguen ahí al cerrar la app.</p>
+              <p class="what" lang="en">An Android app to keep a personal library: add books, mark them as read, search them by title and delete them with an undo option. Data is stored on the phone and stays there after closing the app.</p>
+              <div class="shots phone">
+                <a href="img/mibiblioteca/marcar-leido.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="Lista de libros con uno marcado como leído y el contador actualizado" data-en-alt="Book list with one marked as read and the counter updated" loading="lazy"></a>
+                <a href="img/mibiblioteca/confirmar-borrado.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/confirmar-borrado-thumb.webp" width="240" height="534" alt="Diálogo de confirmación antes de borrar un libro" data-en-alt="Confirmation dialog before deleting a book" loading="lazy"></a>
+                <a href="img/mibiblioteca/deshacer.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/deshacer-thumb.webp" width="240" height="534" alt="Libro borrado con la opción Deshacer en la parte inferior" data-en-alt="Deleted book with the Undo option at the bottom" loading="lazy"></a>
+                <a href="img/mibiblioteca/busqueda.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/busqueda-thumb.webp" width="240" height="534" alt="Búsqueda de libros por título desde la barra superior" data-en-alt="Searching books by title from the top bar" loading="lazy"></a>
+              </div>
+              <p class="shots-cap"><span lang="es">Marcar como leído, confirmar borrado, deshacer y búsqueda. Pulsa una para verla a tamaño completo.</span><span lang="en">Mark as read, confirm deletion, undo and search. Click one to see it full size.</span></p>
+              <ul class="points" lang="es">
                 <li>Persistencia con Room sobre SQLite: entidad, DAO con consultas, altas, cambios y bajas, y base de datos singleton.</li>
                 <li>Migración de esquema de la versión 1 a la 2 para añadir una columna de valoración sin perder los datos.</li>
                 <li>Todo el acceso a datos va en un hilo secundario con ExecutorService y la interfaz se actualiza en el hilo principal.</li>
               </ul>
-              <details class="gallery">
-              <summary>Ver capturas (4)</summary>
-              <div class="shots phone" aria-label="Capturas de Mi Biblioteca">
-                <a href="img/mibiblioteca/marcar-leido.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/marcar-leido-thumb.webp" width="240" height="534" alt="Lista de libros con uno marcado como leído y el contador actualizado" loading="lazy"></a>
-                <a href="img/mibiblioteca/confirmar-borrado.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/confirmar-borrado-thumb.webp" width="240" height="534" alt="Diálogo de confirmación antes de borrar un libro" loading="lazy"></a>
-                <a href="img/mibiblioteca/deshacer.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/deshacer-thumb.webp" width="240" height="534" alt="Libro borrado con la opción Deshacer en la parte inferior" loading="lazy"></a>
-                <a href="img/mibiblioteca/busqueda.webp" target="_blank" rel="noopener"><img src="img/mibiblioteca/busqueda-thumb.webp" width="240" height="534" alt="Búsqueda de libros por título desde la barra superior" loading="lazy"></a>
-              </div>
-              <p class="shots-cap">Marcar como leído, confirmar borrado, deshacer y búsqueda. Pulsa una para verla a tamaño completo.</p>
-              </details>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>Persistence with Room on SQLite: entity, DAO with queries, inserts, updates and deletes, and a singleton database.</li>
+                <li>Schema migration from version 1 to 2 to add a rating column without losing data.</li>
+                <li>All data access runs on a background thread with ExecutorService and the UI updates on the main thread.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Room</span><span class="tag">SQLite</span><span class="tag">Material 3</span></div></dd>
-                <dt>Equipo</dt><dd>3 personas</dd>
-                <dt>Contexto</dt><dd>Programación Multimedia y Dispositivos Móviles, DAM 2º</dd>
+                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas</span><span lang="en">3 people</span></dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Programación Multimedia y Dispositivos Móviles, DAM 2º</span><span lang="en">Multimedia and Mobile Programming, year 2</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity" target="_blank" rel="noopener">↗ MiBiblioteca-Activity</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/MiBiblioteca-Activity" target="_blank" rel="noopener">↗ MiBiblioteca-Activity</a></div>
             </div>
           </article>
 
-          <article class="proj" data-tags="java">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/NoticiasFP" target="_blank" rel="noopener">Noticias FP</a></h3>
-              <p class="what">App Android de noticias construida con componentes de Material Design. Las noticias se muestran en tarjetas por categoría y se pueden filtrar por sección, guardar como favoritas y publicar nuevas.</p>
-              <ul class="points">
+          <!-- Noticias FP -->
+          <article class="card reveal" data-tags="java">
+            <div class="cover gen" aria-hidden="true">
+              <span class="cmd">./gradlew assembleDebug</span>
+              <span class="title">Noticias FP</span>
+              <span class="out">Material Design · RecyclerView · Drawer</span>
+            </div>
+            <div class="card-body">
+              <h3><span lang="es">Noticias FP</span><span lang="en">Noticias FP · news app</span></h3>
+              <p class="what" lang="es">App Android de noticias construida con componentes de Material Design. Las noticias se muestran en tarjetas por categoría y se pueden filtrar por sección, guardar como favoritas y publicar nuevas.</p>
+              <p class="what" lang="en">An Android news app built with Material Design components. News items appear as cards by category and can be filtered by section, saved as favourites and published.</p>
+              <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Material Design</span><span class="tag">RecyclerView</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Equipo de 3 · DAM 2º</span><span lang="en">Team of 3 · year 2</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/NoticiasFP"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">App Android de noticias construida con componentes de Material Design. Las noticias se muestran en tarjetas por categoría y se pueden filtrar por sección, guardar como favoritas y publicar nuevas.</p>
+              <p class="what" lang="en">An Android news app built with Material Design components. News items appear as cards by category and can be filtered by section, saved as favourites and published.</p>
+              <ul class="points" lang="es">
                 <li>Menú lateral (Navigation Drawer) con secciones y un contador de favoritas en la cabecera.</li>
                 <li>Tarjetas con chips de categoría en un RecyclerView y botón flotante extendido que se encoge al hacer scroll.</li>
                 <li>La sección elegida se conserva al girar la pantalla, y publicar o abrir una noticia muestra un Snackbar.</li>
               </ul>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>Side menu (Navigation Drawer) with sections and a favourites counter in the header.</li>
+                <li>Cards with category chips in a RecyclerView and an extended floating button that shrinks on scroll.</li>
+                <li>The selected section survives screen rotation, and publishing or opening a news item shows a Snackbar.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Material Design</span><span class="tag">RecyclerView</span></div></dd>
-                <dt>Equipo</dt><dd>3 personas</dd>
-                <dt>Contexto</dt><dd>Programación Multimedia y Dispositivos Móviles, DAM 2º</dd>
+                <dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas</span><span lang="en">3 people</span></dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Programación Multimedia y Dispositivos Móviles, DAM 2º</span><span lang="en">Multimedia and Mobile Programming, year 2</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/NoticiasFP" target="_blank" rel="noopener">↗ NoticiasFP</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/NoticiasFP" target="_blank" rel="noopener">↗ NoticiasFP</a></div>
             </div>
           </article>
 
-          <article class="proj" data-tags="js db">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql" target="_blank" rel="noopener">API REST de películas</a></h3>
-              <p class="what">API con operaciones CRUD completas sobre un catálogo de películas, persistido en una base de datos documental.</p>
-              <ul class="points">
+          <!-- API REST -->
+          <article class="card reveal" data-tags="js db">
+            <div class="cover gen" aria-hidden="true">
+              <span class="cmd">curl -X GET /api/movies</span>
+              <span class="title">REST API</span>
+              <span class="out">200 OK · CRUD · MongoDB</span>
+            </div>
+            <div class="card-body">
+              <h3><span lang="es">API REST de películas</span><span lang="en">Movies REST API</span></h3>
+              <p class="what" lang="es">API con operaciones CRUD completas sobre un catálogo de películas, persistido en una base de datos documental.</p>
+              <p class="what" lang="en">An API with full CRUD operations on a movie catalogue, persisted in a document database.</p>
+              <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity · year 1</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
+            </div>
+            <div class="detail">
+              <p class="what" lang="es">API con operaciones CRUD completas sobre un catálogo de películas, persistido en una base de datos documental.</p>
+              <p class="what" lang="en">An API with full CRUD operations on a movie catalogue, persisted in a document database.</p>
+              <ul class="points" lang="es">
                 <li>Servidor en Node.js con Express y rutas REST.</li>
                 <li>Persistencia en MongoDB.</li>
               </ul>
-            </div>
-            <div class="meta">
+              <ul class="points" lang="en">
+                <li>Node.js server with Express and REST routes.</li>
+                <li>Persistence in MongoDB.</li>
+              </ul>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div></dd>
-                <dt>Contexto</dt><dd>Ciberseguridad 1º</dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity, year 1</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql" target="_blank" rel="noopener">↗ proyecto5-katas-nosql</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/proyecto5-katas-nosql" target="_blank" rel="noopener">↗ proyecto5-katas-nosql</a></div>
             </div>
           </article>
 
-
-          <article class="proj minor" data-tags="web">
-            <div>
-              <h3><a href="https://github.com/david1cecilia-alt/Proyecto_Viajes" target="_blank" rel="noopener">Rutas &amp; Ruedas</a></h3>
-              <p class="what">Web de viajes maquetada a mano con HTML5 y CSS.</p>
+          <!-- Rutas & Ruedas -->
+          <article class="card minor reveal" data-tags="web">
+            <div class="card-body">
+              <h3>Rutas &amp; Ruedas</h3>
+              <p class="what" lang="es">Web de viajes maquetada a mano con HTML5 y CSS.</p>
+              <p class="what" lang="en">A travel website hand-coded with HTML5 and CSS.</p>
+              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">DAM 1º</span><span lang="en">Year 1</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/Proyecto_Viajes"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
             </div>
-            <div class="meta">
+            <div class="detail">
+              <p class="what" lang="es">Web de viajes maquetada a mano con HTML5 y CSS.</p>
+              <p class="what" lang="en">A travel website hand-coded with HTML5 and CSS.</p>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span></div></dd>
-                <dt>Contexto</dt><dd>DAM 1º</dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">DAM 1º</span><span lang="en">Year 1</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/Proyecto_Viajes" target="_blank" rel="noopener">↗ Proyecto_Viajes</a>
+              <div class="sheet-links"><a href="https://github.com/david1cecilia-alt/Proyecto_Viajes" target="_blank" rel="noopener">↗ Proyecto_Viajes</a></div>
             </div>
           </article>
 
-          <article class="proj minor" data-tags="py js db">
-            <div>
-              <h3>Katas de programación</h3>
-              <p class="what">Ejercicios de práctica: 40 katas de Python, JavaScript (DOM, ES6 y asincronía) y consultas SQL.</p>
+          <!-- Katas -->
+          <article class="card minor reveal" data-tags="py js db">
+            <div class="card-body">
+              <h3><span lang="es">Katas de programación</span><span lang="en">Coding katas</span></h3>
+              <p class="what" lang="es">Ejercicios de práctica: 40 katas de Python, JavaScript (DOM, ES6 y asincronía) y consultas SQL.</p>
+              <p class="what" lang="en">Practice exercises: 40 katas in Python, JavaScript (DOM, ES6 and async) and SQL queries.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+              <div class="card-foot">
+                <span class="ctx"><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity · year 1</span></span>
+                <a class="open" href="https://github.com/david1cecilia-alt/proyecto3-katas-python"><span lang="es">Ver ficha</span><span lang="en">Details</span></a>
+              </div>
             </div>
-            <div class="meta">
+            <div class="detail">
+              <p class="what" lang="es">Ejercicios de práctica: 40 katas de Python, JavaScript (DOM, ES6 y asincronía) y consultas SQL.</p>
+              <p class="what" lang="en">Practice exercises: 40 katas in Python, JavaScript (DOM, ES6 and async) and SQL queries.</p>
               <dl>
                 <dt>Stack</dt><dd><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div></dd>
-                <dt>Contexto</dt><dd>Ciberseguridad 1º</dd>
+                <dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Ciberseguridad 1º</span><span lang="en">Cybersecurity, year 1</span></dd>
               </dl>
-              <a class="repo" href="https://github.com/david1cecilia-alt/proyecto3-katas-python" target="_blank" rel="noopener">↗ Python</a>
-              <a class="repo" href="https://github.com/david1cecilia-alt/proyecto2-katas-javascript" target="_blank" rel="noopener">↗ JavaScript</a>
-              <a class="repo" href="https://github.com/david1cecilia-alt/proyecto4-katas-sql" target="_blank" rel="noopener">↗ SQL</a>
+              <div class="sheet-links">
+                <a href="https://github.com/david1cecilia-alt/proyecto3-katas-python" target="_blank" rel="noopener">↗ Python</a>
+                <a href="https://github.com/david1cecilia-alt/proyecto2-katas-javascript" target="_blank" rel="noopener">↗ JavaScript</a>
+                <a href="https://github.com/david1cecilia-alt/proyecto4-katas-sql" target="_blank" rel="noopener">↗ SQL</a>
+              </div>
             </div>
           </article>
         </div>
-        <p class="empty-filter" id="empty-filter" hidden>No hay proyectos con esa tecnología todavía.</p>
+        <p class="empty-filter" id="empty-filter" hidden><span lang="es">No hay proyectos con esa tecnología todavía.</span><span lang="en">No projects with that technology yet.</span></p>
       </div>
     </div>
   </section>
 
+  <!-- 03 · En marcha -->
   <section class="block" id="ahora">
     <div class="wrap">
-      <div class="label">
-        <h2>En marcha</h2>
-        <p>Lo que estoy construyendo ahora y lo que viene después.</p>
+      <div class="label reveal">
+        <span class="num">03</span>
+        <h2><span lang="es">En marcha</span><span lang="en">In progress</span></h2>
+        <p><span lang="es">Lo que estoy construyendo ahora y lo que viene después.</span><span lang="en">What I'm building now and what comes next.</span></p>
       </div>
       <div class="bench">
-        <article class="wip featured">
-          <span class="status doing">En desarrollo</span>
+        <article class="wip featured reveal">
+          <span class="status doing"><span lang="es">En desarrollo</span><span lang="en">In development</span></span>
           <h3>Jarvis</h3>
-          <p>Asistente personal con IA que funciona en local, sin servicios de suscripción. Reconoce mi cara por cámara y me saluda, me hace preguntas y guarda las respuestas en Obsidian, y crea recordatorios en Google Calendar.</p>
-          <p class="mono" style="color:var(--muted)">Visión por computador · modelos propios · Obsidian · Google Calendar API</p>
+          <p lang="es">Asistente personal con IA que funciona en local, sin servicios de suscripción. Reconoce mi cara por cámara y me saluda, me hace preguntas y guarda las respuestas en Obsidian, y crea recordatorios en Google Calendar.</p>
+          <p lang="en">A personal AI assistant that runs locally, with no subscription services. It recognises my face through the camera and greets me, asks me questions and saves the answers in Obsidian, and creates reminders in Google Calendar.</p>
+          <p class="stackline"><span lang="es">Visión por computador · modelos propios · Obsidian · Google Calendar API</span><span lang="en">Computer vision · local models · Obsidian · Google Calendar API</span></p>
         </article>
-        <article class="wip">
-          <span class="status doing">En desarrollo</span>
+        <article class="wip reveal">
+          <span class="status doing"><span lang="es">En desarrollo</span><span lang="en">In development</span></span>
           <h3>TCare</h3>
-          <p>App móvil para cuidadores de personas con Alzheimer o dependencia, mi proyecto de fin de grado. Ya tiene autenticación con sesión cifrada, salas compartidas por paciente con roles, base de datos con RLS y funciones RPC, y CI con pruebas de base de datos. Ahora: medicación con recordatorios, geovalla y alertas push.</p>
-          <p class="mono" style="color:var(--muted)">TypeScript · React Native (Expo) · Supabase · PostgreSQL · repo privado hasta la entrega</p>
+          <p lang="es">App móvil para cuidadores de personas con Alzheimer o dependencia, mi proyecto de fin de grado. Ya tiene autenticación con sesión cifrada, salas compartidas por paciente con roles, base de datos con RLS y funciones RPC, y CI con pruebas de base de datos. Ahora: medicación con recordatorios, geovalla y alertas push.</p>
+          <p lang="en">A mobile app for carers of people with Alzheimer's or other dependency needs, and my final degree project. It already has authentication with an encrypted session, shared rooms per patient with roles, a database with RLS and RPC functions, and CI with database tests. Next up: medication reminders, geofencing and push alerts.</p>
+          <p class="stackline"><span lang="es">TypeScript · React Native (Expo) · Supabase · PostgreSQL · repo privado hasta la entrega</span><span lang="en">TypeScript · React Native (Expo) · Supabase · PostgreSQL · private repo until submission</span></p>
         </article>
-        <article class="wip">
-          <span class="status plan">Siguientes</span>
+        <article class="wip reveal">
+          <span class="status plan"><span lang="es">Siguientes</span><span lang="en">Up next</span></span>
           <ul class="queue">
-            <li><div>Compartir archivos con cifrado de extremo a extremo<small>Seguridad y criptografía aplicada</small></div></li>
-            <li><div>Honeypot con panel en tiempo real<small>Detección y visualización de ataques</small></div></li>
-            <li><div>Vigilante de la red doméstica<small>Inventario y alertas de dispositivos</small></div></li>
-            <li><div>App offline-first con CRDT<small>Sincronización sin conflictos</small></div></li>
+            <li><span lang="es">Compartir archivos con cifrado de extremo a extremo</span><span lang="en">End-to-end encrypted file sharing</span><small><span lang="es">Seguridad y criptografía aplicada</span><span lang="en">Applied security and cryptography</span></small></li>
+            <li><span lang="es">Honeypot con panel en tiempo real</span><span lang="en">Honeypot with a real-time dashboard</span><small><span lang="es">Detección y visualización de ataques</span><span lang="en">Attack detection and visualisation</span></small></li>
+            <li><span lang="es">Vigilante de la red doméstica</span><span lang="en">Home network watchdog</span><small><span lang="es">Inventario y alertas de dispositivos</span><span lang="en">Device inventory and alerts</span></small></li>
+            <li><span lang="es">App offline-first con CRDT</span><span lang="en">Offline-first app with CRDTs</span><small><span lang="es">Sincronización sin conflictos</span><span lang="en">Conflict-free sync</span></small></li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- 04 · Trayectoria -->
   <section class="block" id="trayectoria">
     <div class="wrap">
-      <div class="label">
-        <h2>Trayectoria</h2>
-        <p>Experiencia y formación, de lo más reciente a lo más antiguo.</p>
+      <div class="label reveal">
+        <span class="num">04</span>
+        <h2><span lang="es">Trayectoria</span><span lang="en">Experience</span></h2>
+        <p><span lang="es">Experiencia y formación, de lo más reciente a lo más antiguo.</span><span lang="en">Work and education, most recent first.</span></p>
       </div>
-      <div>
-        <div class="legend"><span class="lw">Trabajo</span><span>Formación</span></div>
+      <div class="reveal">
+        <div class="legend"><span class="lw"><span lang="es">Trabajo</span><span lang="en">Work</span></span><span><span lang="es">Formación</span><span lang="en">Education</span></span></div>
         <ol class="timeline">
           <li class="work">
             <span class="when">2026</span>
-            <h3>Desarrollador de aplicaciones e IA (prácticas)</h3>
+            <h3><span lang="es">Desarrollador de aplicaciones e IA (prácticas)</span><span lang="en">Application and AI developer (internship)</span></h3>
             <span class="where">Oursmovement</span>
-            <p>Desarrollé la lógica y la interfaz de una app real para personalizar el diseño de productos y venderlos. Hice mantenimiento y mejoras funcionales, incluida la optimización del rendimiento, trabajando en equipo con metodología ágil y desarrollo asistido por IA en Google Antigravity.</p>
+            <p lang="es">Desarrollé la lógica y la interfaz de una app real para personalizar el diseño de productos y venderlos. Hice mantenimiento y mejoras funcionales, incluida la optimización del rendimiento, trabajando en equipo con metodología ágil y desarrollo asistido por IA en Google Antigravity.</p>
+            <p lang="en">I built the logic and the interface of a real app for customising product designs and selling them. I handled maintenance and feature improvements, including performance optimisation, working in a team with an agile methodology and AI-assisted development in Google Antigravity.</p>
           </li>
           <li>
-            <span class="when">2025 – actualidad</span>
-            <h3>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</h3>
+            <span class="when"><span lang="es">2025 – actualidad</span><span lang="en">2025 – present</span></span>
+            <h3><span lang="es">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</span><span lang="en">Higher Technician Diploma in Cross-Platform Application Development (DAM)</span></h3>
             <span class="where">Prometeo by ThePower · Madrid</span>
-            <p>Java, bases de datos SQL y desarrollo web con HTML5, CSS y JavaScript.</p>
+            <p lang="es">Java, bases de datos SQL y desarrollo web con HTML5, CSS y JavaScript.</p>
+            <p lang="en">Java, SQL databases and web development with HTML5, CSS and JavaScript.</p>
           </li>
           <li>
-            <span class="when">2025 – actualidad</span>
-            <h3>Programa de especialización en Ciberseguridad (2 años)</h3>
+            <span class="when"><span lang="es">2025 – actualidad</span><span lang="en">2025 – present</span></span>
+            <h3><span lang="es">Programa de especialización en Ciberseguridad (2 años)</span><span lang="en">Cybersecurity specialisation programme (2 years)</span></h3>
             <span class="where">Prometeo by ThePower</span>
-            <p>Primer curso completado: programación en Python y JavaScript, bases de datos SQL y NoSQL y una API REST con Node.js y MongoDB. Ahora en el segundo curso, centrado en ciberseguridad aplicada.</p>
+            <p lang="es">Primer curso completado: programación en Python y JavaScript, bases de datos SQL y NoSQL y una API REST con Node.js y MongoDB. Ahora en el segundo curso, centrado en ciberseguridad aplicada.</p>
+            <p lang="en">First year completed: programming in Python and JavaScript, SQL and NoSQL databases and a REST API with Node.js and MongoDB. Now in the second year, focused on applied cybersecurity.</p>
           </li>
           <li class="work">
             <span class="when">2025</span>
-            <h3>Voluntariado internacional</h3>
-            <span class="where">Worldpackers · Bélgica e Irlanda</span>
-            <p>Recepción, reservas y coordinación de tareas con equipos de distintas nacionalidades, trabajando a diario en inglés.</p>
+            <h3><span lang="es">Voluntariado internacional</span><span lang="en">International volunteering</span></h3>
+            <span class="where"><span lang="es">Worldpackers · Bélgica e Irlanda</span><span lang="en">Worldpackers · Belgium and Ireland</span></span>
+            <p lang="es">Recepción, reservas y coordinación de tareas con equipos de distintas nacionalidades, trabajando a diario en inglés.</p>
+            <p lang="en">Reception, bookings and task coordination with teams of different nationalities, working in English every day.</p>
           </li>
           <li class="work">
             <span class="when">2023 – 2026</span>
-            <h3>Socorrista</h3>
+            <h3><span lang="es">Socorrista</span><span lang="en">Lifeguard</span></h3>
             <span class="where">Piscinas Sánchez · Madrid</span>
-            <p>Prevención, primeros auxilios y atención al público cada verano.</p>
+            <p lang="es">Prevención, primeros auxilios y atención al público cada verano.</p>
+            <p lang="en">Prevention, first aid and customer service every summer.</p>
           </li>
           <li>
             <span class="when">2022 – 2024</span>
-            <h3>Bachillerato Tecnológico</h3>
+            <h3><span lang="es">Bachillerato Tecnológico</span><span lang="en">Baccalaureate in Science and Technology</span></h3>
             <span class="where">IES Juan Ramón Jiménez · Madrid</span>
           </li>
         </ol>
@@ -633,55 +635,57 @@ footer .wrap { padding-block: var(--s5); display: flex; flex-wrap: wrap; justify
     </div>
   </section>
 
+  <!-- 05 · Stack -->
   <section class="block" id="stack">
     <div class="wrap">
-      <div class="label">
+      <div class="label reveal">
+        <span class="num">05</span>
         <h2>Stack</h2>
-        <p>Cada tecnología enlaza con el proyecto donde la he usado.</p>
+        <p><span lang="es">Cada tecnología enlaza con el proyecto donde la he usado.</span><span lang="en">Each technology points to the project where I used it.</span></p>
       </div>
-      <div class="stack">
-        <div class="stack-row"><h3>Lenguajes</h3><div class="skills">
+      <div class="stack reveal">
+        <div class="stack-row"><h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3><div class="skills">
           <span class="skill">TypeScript <small>TCare</small></span>
           <span class="skill">Java <small>Autoescuelas, PromeHub, HotelApp</small></span>
           <span class="skill">JavaScript <small>Boxeo, API REST</small></span>
-          <span class="skill">Python <small>Boxeo, katas</small></span>
+          <span class="skill">Python <small><span lang="es">Boxeo, katas</span><span lang="en">Boxeo, katas</span></small></span>
           <span class="skill">SQL <small>TCare, Autoescuelas</small></span>
           <span class="skill">HTML / CSS <small>Boxeo, Rutas &amp; Ruedas</small></span>
         </div></div>
-        <div class="stack-row"><h3>Móvil, web y escritorio</h3><div class="skills">
-          <span class="skill">React Native y Expo <small>TCare</small></span><span class="skill">PWA sin conexión <small>Boxeo</small></span><span class="skill">JavaFX y FXML <small>HotelApp</small></span><span class="skill">Android nativo en Java <small>Mi Biblioteca, Noticias FP</small></span>
+        <div class="stack-row"><h3><span lang="es">Móvil, web y escritorio</span><span lang="en">Mobile, web and desktop</span></h3><div class="skills">
+          <span class="skill">React Native &amp; Expo <small>TCare</small></span><span class="skill"><span lang="es">PWA sin conexión</span><span lang="en">Offline PWA</span> <small>Boxeo</small></span><span class="skill">JavaFX &amp; FXML <small>HotelApp</small></span><span class="skill"><span lang="es">Android nativo en Java</span><span lang="en">Native Android in Java</span> <small>Mi Biblioteca, Noticias FP</small></span>
         </div></div>
         <div class="stack-row"><h3>Back-end</h3><div class="skills">
-          <span class="skill">Supabase <small>TCare</small></span><span class="skill">FastAPI <small>Boxeo</small></span><span class="skill">Node.js y Express <small>API REST</small></span><span class="skill">APIs REST</span>
+          <span class="skill">Supabase <small>TCare</small></span><span class="skill">FastAPI <small>Boxeo</small></span><span class="skill">Node.js &amp; Express <small>API REST</small></span><span class="skill">REST APIs</span>
         </div></div>
-        <div class="stack-row"><h3>Datos</h3><div class="skills">
-          <span class="skill">PostgreSQL</span><span class="skill">MySQL</span><span class="skill">SQLite</span><span class="skill">MongoDB</span><span class="skill">JDBC</span><span class="skill">XML (DOM, JAXB, XSD)</span><span class="skill">JSON y CSV</span>
+        <div class="stack-row"><h3><span lang="es">Datos</span><span lang="en">Data</span></h3><div class="skills">
+          <span class="skill">PostgreSQL</span><span class="skill">MySQL</span><span class="skill">SQLite</span><span class="skill">MongoDB</span><span class="skill">JDBC</span><span class="skill">XML (DOM, JAXB, XSD)</span><span class="skill">JSON &amp; CSV</span>
         </div></div>
-        <div class="stack-row"><h3>Pruebas y CI</h3><div class="skills">
+        <div class="stack-row"><h3><span lang="es">Pruebas y CI</span><span lang="en">Testing and CI</span></h3><div class="skills">
           <span class="skill">pytest <small>Boxeo</small></span><span class="skill">node:test <small>Boxeo</small></span><span class="skill">GitHub Actions <small>TCare, Boxeo</small></span><span class="skill">Maven</span>
         </div></div>
-        <div class="stack-row"><h3>Herramientas</h3><div class="skills">
-          <span class="skill">Git y GitHub</span><span class="skill">VS Code</span>
-        </div></div>
-        <div class="stack-row"><h3>IA</h3><div class="skills">
-          <span class="skill">Desarrollo asistido por IA <small>Antigravity</small></span><span class="skill">Modelos de IA en local <small>Jarvis</small></span>
+        <div class="stack-row"><h3><span lang="es">Herramientas e IA</span><span lang="en">Tools and AI</span></h3><div class="skills">
+          <span class="skill">Git &amp; GitHub</span><span class="skill">VS Code</span><span class="skill"><span lang="es">Desarrollo asistido por IA</span><span lang="en">AI-assisted development</span> <small>Antigravity</small></span><span class="skill"><span lang="es">Modelos de IA en local</span><span lang="en">Local AI models</span> <small>Jarvis</small></span>
         </div></div>
       </div>
     </div>
   </section>
 
-
-  <section class="contact" id="contacto">
+  <!-- Contacto -->
+  <section class="contact on-dark" id="contacto">
+    <canvas id="contact-dither" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h2>Contacto</h2>
-      <p>Si buscas un desarrollador junior con ganas de aprender, escríbeme.</p>
+      <h2><span lang="es">Hablemos<em>.</em></span><span lang="en">Let's talk<em>.</em></span></h2>
+      <p><span lang="es">Si buscas un desarrollador junior con ganas de aprender, escríbeme.</span><span lang="en">If you're looking for a junior developer who is eager to learn, get in touch.</span></p>
       <div class="mail">
         <code id="email">david1cecilia@gmail.com</code>
-        <button type="button" id="copy-email">Copiar email</button>
+        <button type="button" class="btn primary" id="copy-email">Copiar email</button>
       </div>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-links">
+        <a class="btn ghost" href="mailto:david1cecilia@gmail.com"><span lang="es">Escribir email</span><span lang="en">Send email</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener"><span lang="es">CV (PDF)</span><span lang="en">CV (PDF)</span></a>
       </div>
     </div>
   </section>
@@ -690,48 +694,19 @@ footer .wrap { padding-block: var(--s5); display: flex; flex-wrap: wrap; justify
 <footer>
   <div class="wrap">
     <span>© 2026 David Cecilia Iglesias</span>
-    <span class="mono">HTML · CSS · JavaScript, sin frameworks</span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
   </div>
 </footer>
 
-<script>
-(function () {
-  var buttons = document.querySelectorAll('.filters button');
-  var items = document.querySelectorAll('#project-list .proj');
-  var empty = document.getElementById('empty-filter');
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      var shown = 0;
-      items.forEach(function (it) {
-        var tags = (it.getAttribute('data-tags') || '').split(' ');
-        var on = f === 'all' || tags.indexOf(f) !== -1;
-        it.hidden = !on;
-        if (on) shown++;
-      });
-      empty.hidden = shown !== 0;
-    });
-  });
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <h3 id="sheet-title"></h3>
+    <button type="button" class="sheet-close" aria-label="Cerrar ficha">✕</button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
 
-  var copyBtn = document.getElementById('copy-email');
-  var email = document.getElementById('email');
-  copyBtn.addEventListener('click', function () {
-    var text = email.textContent.trim();
-    function selectIt() {
-      var r = document.createRange(); r.selectNodeContents(email);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      copyBtn.textContent = 'Seleccionado';
-    }
-    try {
-      navigator.clipboard.writeText(text).then(function () {
-        copyBtn.textContent = 'Copiado';
-        setTimeout(function () { copyBtn.textContent = 'Copiar email'; }, 1800);
-      }, selectIt);
-    } catch (e) { selectIt(); }
-  });
-})();
-</script>
-
+<script src="js/dither.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
