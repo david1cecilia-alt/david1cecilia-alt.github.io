@@ -34,6 +34,8 @@
    * opts.focusX / focusY: centro de la masa principal, de -1 a 1 (por defecto 0.45, -0.05)
    * opts.interactive: el foco sigue al ratón (por defecto true)
    * opts.palette: 'obsidian' (por defecto) o 'fire'
+   * opts.mass: cuánto pesan las nubes de color de fondo (1 por defecto; menos = más color base)
+   * opts.glow / opts.glowR: intensidad y radio del foco del ratón (0.35 y 0.38 por defecto)
    */
   function initDither(canvas, opts) {
     opts = opts || {};
@@ -48,6 +50,8 @@
     var focusX = opts.focusX != null ? opts.focusX : 0.45;
     var focusY = opts.focusY != null ? opts.focusY : -0.05;
     var interactive = opts.interactive !== false && !reduce;
+    var mass = opts.mass != null ? opts.mass : 1;
+    var glowK = opts.glow != null ? opts.glow : 0.35, glowR = opts.glowR || 0.38;
     var w = 1, h = 1, cols = 1, rows = 1, raf = 0, visible = true, last = 0;
     var mx = 9, my = 9, tmx = 9, tmy = 9; // ratón fuera por defecto
 
@@ -72,9 +76,9 @@
       var glow = 0;
       if (interactive) {
         var gx = (nx - mx) * aspect * 0.55, gy = ny - my;
-        glow = smoothstep(0.38, 0, Math.sqrt(gx * gx + gy * gy)) * 0.35;
+        glow = smoothstep(glowR, 0, Math.sqrt(gx * gx + gy * gy)) * glowK;
       }
-      return Math.max(0, Math.min(1, ridge * vignette * 0.95 + vignette * 0.12 + glow));
+      return Math.max(0, Math.min(1, (ridge * vignette * 0.95 + vignette * 0.12) * mass + glow));
     }
 
     function draw(t) {
