@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Hearts · David Cecilia</title>
+<meta name="description" content="App web para dos personas a distancia: estado de ánimo con personajes, chat, avisos, agenda compartida y notificaciones push, con Supabase y RLS.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="Connect Hearts · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Proyecto personal · 2026</span><span lang="en">Personal project · 2026</span></p>
+    <h1><span lang="es">Connect Hearts</span><span lang="en">Connect Hearts</span></h1>
+    <p class="lede"><span lang="es">App web instalable para dos personas que viven lejos: compartir el estado de ánimo con personajes propios, chatear con stickers, mandar un aviso de "te necesito" y llevar una agenda y un horario compartidos. La uso a diario con mi pareja.</span><span lang="en">An installable web app for two people who live apart: share your mood with your own characters, chat with stickers, send an "I need you" alert and keep a shared calendar and timetable. I use it every day with my partner.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Desarrollo individual</span><span lang="en">Solo development</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026</span><span lang="en">2026</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">TanStack Start · Supabase</span><span lang="en">TanStack Start · Supabase</span></dd></div><div><dt><span lang="es">Uso</span><span lang="en">Use</span></dt><dd><span lang="es">Diario, 2 personas</span><span lang="en">Daily, 2 people</span></dd></div></dl>
+    <div class="p-links"><a class="btn" href="https://github.com/david1cecilia-alt/connect-hearts-app" target="_blank" rel="noopener">↗ <span lang="es">Código</span><span lang="en">Code</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame" style="view-transition-name: cover-connect-hearts"><img src="../img/connect-hearts/login.webp" alt="Pantalla de inicio de sesión" data-en-alt="Sign-in screen"></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Lo que uno cambia, el otro lo ve al momento. Hay estados de ánimo con 6 atuendos y 8 expresiones por persona, chat, avisos que suenan hasta que se ven, agenda y horario con detección de solapes y recordatorios de fechas especiales.</span><span lang="en">Whatever one person changes, the other sees instantly. There are moods with 6 outfits and 8 expressions per person, chat, alerts that ring until they're seen, a calendar and timetable with clash detection and reminders for special dates.</span></p>
+      <ul class="points"><li><span lang="es">Solo pueden entrar dos correos autorizados, y eso lo exige la base de datos, no la interfaz. Todas las tablas tienen RLS.</span><span lang="en">Only two authorised emails can sign in, and the database enforces it, not the UI. Every table has RLS.</span></li><li><span lang="es">Tiempo real con Supabase Realtime y notificaciones push con una Edge Function y pg_cron para los avisos programados.</span><span lang="en">Real-time with Supabase Realtime, and push notifications with an Edge Function plus pg_cron for scheduled alerts.</span></li><li><span lang="es">Las claves VAPID y el secreto de las notificaciones van en Supabase Vault; la clave service_role solo en el servidor.</span><span lang="en">The VAPID keys and the notification secret live in Supabase Vault; the service_role key only on the server.</span></li><li><span lang="es">Invitaciones creadas en el servidor con límite de intentos y redirecciones solo a orígenes exactos.</span><span lang="en">Invitations created on the server with rate limiting and redirects only to exact origins.</span></li><li><span lang="es">El código público no tiene datos personales: correos y nombres van en variables de entorno, y las imágenes reales en una carpeta ignorada por git.</span><span lang="en">The public code has no personal data: emails and names are environment variables, and the real images live in a git-ignored folder.</span></li></ul>
+      <p class="what" style="margin-top:1.5rem;font-size:1rem"><span lang="es">Límites: no tiene tests automáticos, está hecha para exactamente dos personas y no funciona sin conexión. No hay demo pública porque necesita una cuenta autorizada. La empecé con Lovable y la seguí con ayuda de herramientas de IA.</span><span lang="en">Limits: it has no automated tests, it's built for exactly two people and doesn't work offline. There is no public demo because it needs an authorised account. I started it with Lovable and continued with the help of AI tools.</span></p>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">TypeScript</span><span class="tag">React 19</span><span class="tag">TanStack Start</span><span class="tag">Tailwind</span><span class="tag">Supabase</span><span class="tag">PostgreSQL · RLS</span><span class="tag">Web Push</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="p-section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Capturas</span><span lang="en">Screens</span></h2></div></div>
+    <div class="shots "><figure class="wide"><a href="../img/connect-hearts/personajes.webp" target="_blank" rel="noopener"><img src="../img/connect-hearts/personajes.webp" alt="Personajes genéricos de la versión pública (6 atuendos por persona)" data-en-alt="Generic characters from the public version (6 outfits per person)" loading="lazy"></a><figcaption><span lang="es">Personajes genéricos de la versión pública (6 atuendos por persona)</span><span lang="en">Generic characters from the public version (6 outfits per person)</span></figcaption></figure><figure class="wide"><a href="../img/connect-hearts/estados.webp" target="_blank" rel="noopener"><img src="../img/connect-hearts/estados.webp" alt="Los 8 estados de ánimo" data-en-alt="The 8 moods" loading="lazy"></a><figcaption><span lang="es">Los 8 estados de ánimo</span><span lang="en">The 8 moods</span></figcaption></figure></div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="boxeo.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">Boxeo · entrenador por voz</span><span lang="en">Boxing · voice coach</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

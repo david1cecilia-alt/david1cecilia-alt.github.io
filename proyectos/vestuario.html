@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vestuario · David Cecilia</title>
+<meta name="description" content="PWA para que los jugadores de un equipo de balonmano o baloncesto valoren cada entrenamiento en segundos, con zona del entrenador, gráficas y permisos en Supabase.">
+<meta name="theme-color" content="#121212">
+<script>
+/* Antes de pintar: idioma (?lang= > elección guardada > navegador: es-* español, resto inglés) e intro ya vista. */
+(function () {
+  var d = document.documentElement, l = null;
+  d.classList.add('js');
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') l = q; } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') l = s; } catch (e) {} }
+  if (!l) l = /^es\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+  d.setAttribute('data-lang', l); d.setAttribute('lang', l);
+  try { if (sessionStorage.getItem('introSeen')) d.classList.add('seen'); } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-en-title="Vestuario · David Cecilia">
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>D. Cecilia</a>
+    <div class="top-right">
+      <nav aria-label="Principal" data-en-label="Main">
+        <a href="../index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="../index.html#proyectos" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="../sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero dark">
+  <div class="wrap">
+    <a class="back" href="../index.html#proyectos">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <p class="eyebrow"><span lang="es">Proyecto personal · 2026</span><span lang="en">Personal project · 2026</span></p>
+    <h1><span lang="es">Vestuario</span><span lang="en">Vestuario</span></h1>
+    <p class="lede"><span lang="es">App web instalable para que los jugadores valoren cada entrenamiento en menos de 20 segundos. La hice para mi hermano, que entrena equipos de balonmano y baloncesto, y está pensada para niños y adultos.</span><span lang="en">An installable web app so players can rate each training session in under 20 seconds. I built it for my brother, who coaches handball and basketball teams, and it's designed for children and adults.</span></p>
+    <dl class="p-meta"><div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Desarrollo individual</span><span lang="en">Solo development</span></dd></div><div><dt><span lang="es">Año</span><span lang="en">Year</span></dt><dd><span lang="es">2026</span><span lang="en">2026</span></dd></div><div><dt><span lang="es">Stack</span><span lang="en">Stack</span></dt><dd><span lang="es">JavaScript · Supabase · PWA</span><span lang="en">JavaScript · Supabase · PWA</span></dd></div><div><dt><span lang="es">Uso</span><span lang="en">Use</span></dt><dd><span lang="es">Equipos reales, con invitación</span><span lang="en">Real teams, invite-only</span></dd></div></dl>
+    <div class="p-links"><a class="btn" href="../demos/vestuario/" target="_blank" rel="noopener">↗ <span lang="es">Probar la demo</span><span lang="en">Try the demo</span></a><a class="btn ghost" href="https://github.com/david1cecilia-alt/vestuario-app" target="_blank" rel="noopener">↗ <span lang="es">Código</span><span lang="en">Code</span></a></div>
+  </div>
+</section>
+<section class="p-cover dark">
+  <div class="wrap"><div class="frame" style="view-transition-name: cover-vestuario"><img src="../img/vestuario/equipo.webp" alt="Plantilla de un equipo en la demo" data-en-alt="A team roster in the demo"></div></div>
+</section>
+<section class="p-section light">
+  <div class="wrap p-grid">
+    <div class="reveal"><span class="num">01</span><h2><span lang="es">El proyecto</span><span lang="en">The project</span></h2></div>
+    <div class="reveal">
+      <p class="what"><span lang="es">Cada jugador abre su nombre en el iPad del entrenador, arrastra una barra del 1 al 10 y responde los cuestionarios del día. El entrenador ve la evolución del equipo, quién está lesionado y la asistencia, y puede exportarlo todo.</span><span lang="en">Each player taps their name on the coach's iPad, drags a 1 to 10 bar and answers the day's questions. The coach sees the team's trend, who is injured and attendance, and can export everything.</span></p>
+      <ul class="points"><li><span lang="es">Supabase con Row Level Security: lista blanca de entrenadores, permisos por sección y por equipo. Sin invitación no se ve ni se escribe nada.</span><span lang="en">Supabase with Row Level Security: a coach allowlist and per-section and per-team permissions. Without an invitation you can't read or write anything.</span></li><li><span lang="es">Invitar entrenadores lo hace una Edge Function que comprueba en el servidor que quien llama es administrador. La clave service_role nunca está en la app.</span><span lang="en">Inviting coaches is done by an Edge Function that checks on the server that the caller is an admin. The service_role key is never in the app.</span></li><li><span lang="es">La fecha de cada reseña la pone el servidor y una restricción única impide dos reseñas del mismo jugador el mismo día.</span><span lang="en">The server sets each review's date and a unique constraint prevents two reviews from the same player on the same day.</span></li><li><span lang="es">JavaScript sin framework y PWA instalable. Cabeceras de seguridad con CSP estricta.</span><span lang="en">Framework-free JavaScript and an installable PWA. Security headers with a strict CSP.</span></li><li><span lang="es">Una demo que cambia la capa de datos por datos inventados, sin backend.</span><span lang="en">A demo that swaps the data layer for made-up data, with no backend.</span></li></ul>
+      <p class="what" style="margin-top:1.5rem;font-size:1rem"><span lang="es">Límites: no tiene tests automáticos y el PIN del entrenador solo protege un dispositivo compartido; los datos los protegen el inicio de sesión y RLS.</span><span lang="en">Limits: it has no automated tests, and the coach PIN only protects a shared device; the data is protected by sign-in and RLS.</span></p>
+      <div style="margin-top:2rem"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">PWA</span><span class="tag">Supabase</span><span class="tag">PostgreSQL · RLS</span><span class="tag">Edge Functions</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="p-section dark">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="num">02</span><h2><span lang="es">Capturas</span><span lang="en">Screens</span></h2></div></div>
+    <div class="shots "><figure class="wide"><a href="../img/vestuario/resena.webp" target="_blank" rel="noopener"><img src="../img/vestuario/resena.webp" alt="Reseña de un jugador: barra de cansancio y cuestionario del día" data-en-alt="A player review: tiredness bar and the day's questions" loading="lazy"></a><figcaption><span lang="es">Reseña de un jugador: barra de cansancio y cuestionario del día</span><span lang="en">A player review: tiredness bar and the day's questions</span></figcaption></figure><figure class=""><a href="../img/vestuario/estadisticas.webp" target="_blank" rel="noopener"><img src="../img/vestuario/estadisticas.webp" alt="Gráficas del entrenador" data-en-alt="Coach charts" loading="lazy"></a><figcaption><span lang="es">Gráficas del entrenador</span><span lang="en">Coach charts</span></figcaption></figure><figure class=""><a href="../img/vestuario/inicio.webp" target="_blank" rel="noopener"><img src="../img/vestuario/inicio.webp" alt="Pantalla de inicio por deporte" data-en-alt="Home screen by sport" loading="lazy"></a><figcaption><span lang="es">Pantalla de inicio por deporte</span><span lang="en">Home screen by sport</span></figcaption></figure></div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <a class="next" href="connect-hearts.html"><small><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span></small><b><span lang="es">Connect Hearts</span><span lang="en">Connect Hearts</span> →</b></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 David Cecilia Iglesias</span>
+    <span><a href="https://github.com/david1cecilia-alt" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/david-cecilia" target="_blank" rel="noopener">LinkedIn</a> · <a href="../contacto.html"><span lang="es">Contacto</span><span lang="en">Contact</span></a></span>
+    <span class="mono"><span lang="es">HTML · CSS · JavaScript, sin frameworks</span><span lang="en">HTML · CSS · JavaScript, no frameworks</span></span>
+  </div>
+</footer>
+
+<script src="../js/dither.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
